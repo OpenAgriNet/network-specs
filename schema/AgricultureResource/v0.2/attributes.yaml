@@ -22,6 +22,10 @@ components:
         confirm: AgricultureResourceCall
         select: AgricultureResourceCall
         status: AgricultureResourceCall
+        on_init: AgricultureResourceCall
+        on_confirm: AgricultureResourceCall
+        on_select: AgricultureResourceCall
+        on_status: AgricultureResourceCall
       allOf:
         - $ref: "#/components/schemas/AgricultureResourceFields"
         - type: object

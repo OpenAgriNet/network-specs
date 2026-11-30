@@ -21,6 +21,10 @@ components:
         confirm: SchemeApplicationCall
         select: SchemeApplicationCall
         status: SchemeApplicationCall
+        on_init: SchemeApplicationCall
+        on_confirm: SchemeApplicationCall
+        on_select: SchemeApplicationCall
+        on_status: SchemeApplicationCall
       allOf:
       - $ref: '#/components/schemas/SchemeApplicationFields'
       unevaluatedProperties: false
