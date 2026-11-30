@@ -644,14 +644,7 @@
       "fixture": "api/external/smam/catalog.json"
     }
   ],
-  "pending": [
-    {
-      "descriptor_code": "knowledge-search",
-      "action": "discover",
-      "operationRef": "https://openagrinet.github.io/network-specs/api/external/knowledge/search/v0.2/openapi.yaml#/paths/~1search/post",
-      "note": "The catalog advertises discover; the checked-in mapping answers select."
-    }
-  ],
+  "pending": [],
   "integrationNotes": {
     "agristack-consent": "Consent and authorized read endpoints are unverified.",
     "aif-loan": "Only scheme lookup is known; loan OTP and status are unverified.",
