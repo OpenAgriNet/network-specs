@@ -6,18 +6,24 @@ required:
       (
         $ra := beckn.message.contract.commitments[0].resources[0].resourceAttributes;
         $v := $ra.variables;
-        $exists($ra.query) and $exists($v.state) and $exists($v.results)
+        $exists($v.state) and $exists($v.results)
           and $exists($v.crops) and $exists($v.naturalFarming)
       )
-    message: "this capability needs query and variables state, results, crops and naturalFarming in resourceAttributes"
+    message: "this capability needs variables state, results, crops and naturalFarming in resourceAttributes"
 
 # The body is SHC's GraphQL request as sent. No login is needed for it.
 request: |
   (
     $ra := beckn.message.contract.commitments[0].resources[0].resourceAttributes;
+    $v := $ra.variables;
     {
-      "query": $ra.query,
-      "variables": $ra.variables
+      "query": "query GetRecommendations($state: ID!, $results: JSON!, $district: ID, $crops: [ID!], $naturalFarming: Boolean) { getRecommendations(state: $state results: $results district: $district crops: $crops naturalFarming: $naturalFarming) }",
+      "variables": {
+        "state": $v.state,
+        "results": $v.results,
+        "crops": $v.crops,
+        "naturalFarming": $v.naturalFarming
+      }
     }
   )
 
