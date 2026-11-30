@@ -12,6 +12,43 @@ Read one OpenAPI document per provider capability. The path, method and payload 
 
 The field's own name is the wire name. SATHI's `cropCode` carries `x-oan-from: crop.code`, and the payload sends `cropCode`, not `crop: { code }`. A caller offers the values it holds by vocabulary term; the contract decides which of the provider's fields each one lands in.
 
+The terms are below. A contract may only use one of these; a field tagged with
+anything else cannot be filled.
+
+| Term | The value it carries |
+|---|---|
+| `subject.mobile` | The farmer's mobile, ten digits, no country code |
+| `subject.name` | The farmer's name |
+| `subject.gender` | The farmer's gender |
+| `subject.language` | The language the farmer is answered in |
+| `subject.state` | The state, as the provider codes it |
+| `subject.district` | The district, as the provider codes it |
+| `subject.village` | The village, as the provider codes it |
+| `subject.id` | A provider's own id for the farmer, resolved earlier in the journey |
+| `subject.lookup` | Free text the provider searches on when it accepts more than one kind of identifier |
+| `beneficiary.id` | The farmer's id under a scheme that issues one |
+| `enrolment.id` | The farmer's enrolment or registration number |
+| `challenge.otp` | The OTP the farmer read out |
+| `session` | The session a verified OTP opened. Held by the adapter, never sent by a caller |
+| `application.id` | An application number |
+| `policy.id` | An insurance policy number |
+| `grievance.id` | A grievance or ticket number |
+| `grievance.text` | What the farmer said is wrong |
+| `grievance.category` | The complaint heading, from the categories the catalog publishes |
+| `grievance.subCategory` | The heading below that one |
+| `grievance.reference` | A reference number the caller supplies with the complaint |
+| `grievance.filedOn` | The date a grievance was filed |
+| `grievance.source` | Where the complaint came in from |
+| `scheme.id` | Which scheme the call is about |
+| `scheme.division` | The division within a scheme |
+| `season` | Kharif, Rabi or Summer |
+| `year` | The crop year |
+| `report.cycle` | A soil card cycle, such as 2024-25 |
+| `crop.code` | A crop, as the provider codes it |
+| `crop.ids` | Several crops at once |
+| `soil.results` | Soil test values from an earlier report |
+| `farming.natural` | Whether the farmer practises natural farming |
+
 For example, PMFBY grievance status calls `POST /krphapi/FGMS/GetGrievenceTicketsStatus`. The network action is `status`; it does not rename the provider path to `/pmfby/status`. An encrypted operation distinguishes the on-wire envelope from the plaintext fields inside it.
 
 | Provider | Service | Contract and examples |
