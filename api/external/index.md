@@ -8,6 +8,10 @@ title: External APIs
 
 Read one OpenAPI document per provider capability. The path, method and payload describe the upstream interface used by a caller or adapter. These are source-derived contracts, not claims of live availability. Synthetic examples use the upstream field names. Where present, `x-oan-binding` describes how the operation fits a network flow; it is not part of the HTTP request.
 
+`x-oan-from` names WHICH VALUE fills a field, not where to read it. `subject.state`, `crop.code` and `challenge.otp` are terms in one vocabulary shared across providers, so a mobile is a mobile whether KHC or PMFBY asks for it. They are dotted to keep the vocabulary tidy and are NOT paths into the payload.
+
+The field's own name is the wire name. SATHI's `cropCode` carries `x-oan-from: crop.code`, and the payload sends `cropCode`, not `crop: { code }`. A caller offers the values it holds by vocabulary term; the contract decides which of the provider's fields each one lands in.
+
 For example, PMFBY grievance status calls `POST /krphapi/FGMS/GetGrievenceTicketsStatus`. The network action is `status`; it does not rename the provider path to `/pmfby/status`. An encrypted operation distinguishes the on-wire envelope from the plaintext fields inside it.
 
 | Provider | Service | Contract and examples |
