@@ -29,7 +29,7 @@
       "descriptor_codes": [
         "agmarknet-nearby-prices"
       ],
-      "status": "incomplete",
+      "status": "existing",
       "fixture": "api/external/agmarknet/catalog.json"
     },
     {
