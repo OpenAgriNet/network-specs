@@ -71,7 +71,13 @@ response: |
     $commitment := beckn.message.contract.commitments[0];
     $attributes := $commitment.commitmentAttributes;
     $mobile := $string($attributes.mobileNumber);
-    $kccMessage := $isText(response.message) ? $trim(response.message);
+    /* KCC writes its refusal in message on some paths and error on others:
+       an unregistered mobile answers {status:false, error:"User is not
+       registered."} with no message at all, and reading only message left
+       the farmer told to retry something that can never succeed. Observed
+       against the provider, 2026-12-01. */
+    $kccMessage := $isText(response.message) ? $trim(response.message)
+      : $isText(response.error) ? $trim(response.error);
     $requestId := $isText($string(response.requestID)) ? $trim($string(response.requestID));
     $isSent := $exists($requestId);
     $isCallerFault := $exists($kccMessage) and $contains($lowercase($kccMessage), $KNOWN_REFUSALS);

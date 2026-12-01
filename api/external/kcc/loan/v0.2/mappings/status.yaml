@@ -79,7 +79,13 @@ response: |
     $commitment := beckn.message.contract.commitments[0];
     $attributes := $commitment.commitmentAttributes;
     $mobile := $string($attributes.mobileNumber);
-    $kccMessage := $isText(response.message) ? $trim(response.message);
+    /* KCC writes its refusal in message on some paths and error on others:
+       an unregistered mobile answers {status:false, error:"User is not
+       registered."} with no message at all, and reading only message left
+       the farmer told to retry something that can never succeed. Observed
+       against the provider, 2026-12-01. */
+    $kccMessage := $isText(response.message) ? $trim(response.message)
+      : $isText(response.error) ? $trim(response.error);
     /* A sealed reply opens to the applications and carries no flag. A refusal
        arrives unsealed, with the status false KCC wrote. The KEY is what says
        which one this is: a farmer with nothing filed gets applications set to
