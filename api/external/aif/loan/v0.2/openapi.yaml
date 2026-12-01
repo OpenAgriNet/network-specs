@@ -60,11 +60,28 @@ paths:
     get:
       operationId: AifLoan
       description: 'loan_status: loan_application_number → loanApplicationNumber.
-        Verified beneficiary selects session; it is not sent here. Duplicate parameters
-        into JSON body and query as the native client does. Object with Message may
+        Verified beneficiary selects session; it is not sent here. The parameter
+        travels in the JSON body, not the query. Object with Message may
         signal failure even on 200.'
       x-source: https://github.com/OpenAgriNet/bharat-provider-backend/blob/dev/src/services/aif/aif.service.ts#L200
       x-oan-mapping: {href: ./mappings/status.yaml, status: existing}
+      # AIF reads this parameter from the body of a GET and answers 400
+      # "Request body is empty." without one; POST is refused 405, so the body
+      # on GET is the only shape it accepts. Verified against the provider on
+      # 2026-12-01, where body alone returned "Draft". OpenAPI 3.1 allows a
+      # requestBody on GET, and declaring it here is what tells the adapter to
+      # send one -- the method alone would say not to.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [loanApplicationNumber]
+              properties:
+                loanApplicationNumber:
+                  type: integer
+                  description: The loan application to report on.
       x-oan-binding:
         descriptorCode: aif-loan-status
         resourceType: openagrinet:SchemeApplication
