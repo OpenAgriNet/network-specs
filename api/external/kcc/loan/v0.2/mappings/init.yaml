@@ -81,10 +81,24 @@ response: |
     $requestId := $isText($string(response.requestID)) ? $trim($string(response.requestID));
     $isSent := $exists($requestId);
     $isCallerFault := $exists($kccMessage) and $contains($lowercase($kccMessage), $KNOWN_REFUSALS);
-    /* KCC states the window in seconds, as a string, and omits it often
-       enough that the five minutes it documents is the fallback. */
-    $windowSeconds := $isText($string(response.expiresIn))
-      ? $number($trim($string(response.expiresIn))) : $OTP_WINDOW_SECONDS;
+    /* KCC states the window as free text, not a number: the contract said
+       "300" and the provider answers "15 mins". Calling $number on that threw
+       D3030 and failed the whole call -- after the OTP had been sent -- so the
+       digits are read out and the unit applied, and anything unreadable falls
+       back to the five minutes the contract documents. Observed against the
+       provider, 2026-12-02. */
+    $windowText := $trim($string(response.expiresIn));
+    $windowDigits := $isText($windowText)
+      ? $join($filter($split($windowText, ""), function($c) { $c >= "0" and $c <= "9" }), "");
+    $windowIsMinutes := $isText($windowText)
+      and $contains($lowercase($windowText), /min|hour/);
+    $windowSeconds := $isText($windowDigits) and $number($windowDigits) > 0
+      ? ($windowIsMinutes
+          ? ($contains($lowercase($windowText), /hour/)
+              ? $number($windowDigits) * 3600
+              : $number($windowDigits) * 60)
+          : $number($windowDigits))
+      : $OTP_WINDOW_SECONDS;
     /* Masked here rather than echoed: the caller already knows the number it
        sent, and an unmasked one in a signed callback outlives the exchange. */
     $sentTo := "XXXXXX" & $substring($mobile, -4);
