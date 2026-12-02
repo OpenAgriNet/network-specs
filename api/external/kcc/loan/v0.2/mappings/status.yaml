@@ -90,13 +90,23 @@ response: |
        arrives unsealed, with the status false KCC wrote. The KEY is what says
        which one this is: a farmer with nothing filed gets applications set to
        an empty list, and an empty list does not exist as a value. */
-    $isAnswered := "applications" in $keys(response);
+    /* The provider does not wrap. Asked for a mobile carrying one
+       application it answers with that application AS the body --
+       applicationNo and applicationCurrentStatus at the top level, no
+       applications key anywhere. Requiring the key called a 200 carrying the
+       farmer's own application an outage, and the farmer was told KCC was
+       unavailable while holding their answer. Observed against the provider,
+       2026-12-02. All three shapes the contract allows are read here. */
+    $wrapped := "applications" in $keys(response);
+    $bare := $not($wrapped) and ("applicationNo" in $keys(response));
+    $isAnswered := $wrapped or $bare;
     $isCallerFault := $exists($kccMessage) and $contains($lowercase($kccMessage), $KNOWN_REFUSALS);
 
     /* [] wraps a lone object so one application reads the same way as several;
        the guard is there because [] around an empty list yields a list holding
        an empty list, which a caller reads as one application. */
-    $applications := $exists(response.applications[0]) ? [[response.applications].(
+    $rows := $wrapped ? response.applications : ($bare ? [response] : []);
+    $applications := $exists($rows[0]) ? [[$rows].(
       $application := $;
       /* A REJECTED application is put back to DRAFT by the portal, so the
          status alone hides the rejection. A rejection reason is what tells
