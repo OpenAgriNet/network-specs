@@ -56,7 +56,11 @@ response: |
     $ERROR_UNAVAILABLE := { "status": 502, "code": "NET_DOWNSTREAM_UNAVAILABLE" };
     /* PMFBY fails everything with status false, so its wording is the only way
        to tell a mistyped code from a PMFBY fault. */
-    $KNOWN_REFUSALS := /invalid otp|otp has already been used|otp expired|required/;
+    /* "OTP did not match try again" is PMFBY's actual wording for a mistyped
+       code -- none of the other spellings here ever appear for it. Without
+       it a farmer who fat-fingers the OTP is told the service is down and
+       cannot act. Observed against the provider, 2026-12-02. */
+    $KNOWN_REFUSALS := /invalid otp|otp did not match|otp has already been used|otp expired|required/;
 
     /* Helpers */
     $isText := function($value) { $type($value) = "string" and $trim($value) != "" };

@@ -76,7 +76,14 @@ response: |
     $attributes := $commitment.commitmentAttributes;
     $season := $string($attributes.season);
     $pmfbyMessage := $isText(response.error) ? $trim(response.error);
-    $isAccepted := response.status = true;
+    /* A farmer with no claims is not a failure. PMFBY signals the empty list
+       as status false with "No Data Found" rather than status true with an
+       empty data array, which is what the policy read does -- the two halves
+       of the same capability disagree. Without this the farmer is told the
+       service is down. Observed against the provider, 2026-12-02. */
+    $isEmptyResult := $exists($pmfbyMessage)
+      and $contains($lowercase($pmfbyMessage), /no data found/);
+    $isAccepted := response.status = true or $isEmptyResult;
     $isCallerFault := $exists($pmfbyMessage) and $contains($lowercase($pmfbyMessage), $KNOWN_REFUSALS);
 
     /* [] wraps a lone object so one claim reads the same way as several; the
