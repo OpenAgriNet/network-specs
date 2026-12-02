@@ -1,14 +1,19 @@
 # PMFBY grievance, confirm -> POST /api/v1/services/nic/verifyMobile.
 #
 # Answers the OTP init sent. The same NIC endpoint insurance.confirm.yaml
-# calls, reached here under Grievance, and this is a copy of that file with one
-# change: the farmerID is NOT returned to the caller.
+# calls, reached here under Grievance.
 #
-# Insurance has to return it -- it is a required query parameter on a GET and
-# the adapter cannot put a held value into a query string. Grievance does not:
-# the filing is a POST and AddKRPHNCIPGrievenceSupportTicket never asks for a
-# farmer id. So it is captured into the session and dropped from the answer,
-# the way KHC's token is.
+# Nothing about a farmer id appears here, and that is the point.
+# AddKRPHNCIPGrievenceSupportTicket never asks for one, and verifyMobile never
+# sends one -- it answers {"status":true,"data":{"verified":true}}. This file
+# used to require it anyway, so every filing was refused for want of a session
+# that could not be captured. What the session gate is for is proving an OTP
+# was answered; the adapter holds data.verified for that, bound to the mobile.
+# Observed against the provider, 2026-12-02.
+#
+# Insurance is the one that genuinely needs the id, because its reads take it
+# as a query parameter -- and PMFBY does not return it there either. See
+# migration-plan/pmfby/plan.md item 7.
 #
 # What the session buys is the gate. Held against the transaction and bound to
 # the mobile number, it is what the filing cannot be made without -- so a
@@ -49,7 +54,6 @@ response: |
     $ATTRIBUTES_PATH := "$.message.contract.commitments[0].commitmentAttributes.";
 
     $MSG_WRONG_OTP := "PMFBY did not accept that OTP. Ask for a new one and try again.";
-    $MSG_NO_FARMER := "PMFBY verified the mobile number but returned no farmer id, so the grievance cannot be filed against it.";
     $MSG_UNAVAILABLE := "PMFBY could not verify that OTP right now. Please try again later.";
 
     $ERROR_REFUSED := { "status": 400, "code": "BIZ_GENERIC_ERROR" };
@@ -79,22 +83,17 @@ response: |
     $isCallerFault := $exists($pmfbyMessage) and $contains($lowercase($pmfbyMessage), $KNOWN_REFUSALS);
     /* Read only to tell "verified, and the session has something to hold" from
        "verified, and it has not". The value itself does not leave here. */
-    $farmerId := $asText(
-      $type(response.data.farmerID) = "number"
-        ? $string(response.data.farmerID)
-        : response.data.farmerID);
 
     /* Output */
-    $isVerified and $exists($farmerId)
+    $isVerified
     ? {
       "context": $merge([beckn.context, { "action": "on_confirm", "timestamp": $now() }]),
       "message": {
         "contract": $merge([beckn.message.contract, {
           "commitments": [$merge([$commitment, {
             "status": { "descriptor": { "code": $COMMITMENT_STATUS_ACTIVE } },
-            /* Replaced rather than merged, so neither the OTP the caller
-               sent nor the farmerID the session now holds comes back in the
-               answer. */
+            /* Replaced rather than merged, so the OTP the caller sent does
+               not come back in the answer. */
             "commitmentAttributes": {
               "@context": $attributes.`@context`,
               "@type": $attributes.`@type`,
@@ -106,8 +105,6 @@ response: |
         }])
       }
     }
-    : $isVerified
-      ? $error($ERROR_UNAVAILABLE, $MSG_NO_FARMER, undefined, $pmfbyMessage)
     : $isCallerFault or $not($exists($pmfbyMessage))
       ? $error($ERROR_REFUSED, $MSG_WRONG_OTP, $ATTRIBUTES_PATH & "otp", $pmfbyMessage)
     : $error($ERROR_UNAVAILABLE, $MSG_UNAVAILABLE, undefined, $pmfbyMessage)
