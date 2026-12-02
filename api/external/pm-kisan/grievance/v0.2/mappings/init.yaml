@@ -26,9 +26,30 @@ response: |
     $ca := $commitment.commitmentAttributes;
 
     $otpWindowMillis := 10 * 60 * 1000;
+    /* The same branch the application status init carries, and for the same
+       reason: a 200 with Rsponce False is PM-KISAN saying it holds no record
+       for the identifier asked about, not PM-KISAN being down. An outage is a
+       non-2xx or no answer, which the adapter reports before this runs.
+       Calling a refusal unavailable told a farmer with a mistyped
+       registration number to try again later, which can never succeed.
+
+       PM-KISAN's own wording is not usable -- it answers an unknown and a
+       malformed identifier alike with "Object reference not set to an
+       instance of an object." -- so it is kept as the cause and never shown.
+       Observed against the provider, 2026-12-02. */
+    $asked := $exists($ca.enrolmentId) ? $string($ca.enrolmentId) : "";
+    $saidWhat := $exists(response.Message) ? $string(response.Message)
+      : $exists(response.message) ? $string(response.message);
     $not($sent)
-    ? { "_error": { "status": 502, "code": "NET_DOWNSTREAM_UNAVAILABLE",
-                    "message": "PM-KISAN could not send the OTP" } }
+    ? { "_error": {
+          "status": 400, "code": "BIZ_GENERIC_ERROR",
+          "message": $asked != ""
+            ? "No record was found for the PM-KISAN registration number " & $asked
+              & ". Please check the number and share it again."
+            : "No record was found for that PM-KISAN registration number or mobile. Please check it and share it again.",
+          "path": "$.message.contract.commitments[0].commitmentAttributes."
+            & ($asked != "" ? "enrolmentId" : "applicant.mobile"),
+          "cause": $saidWhat } }
     : {
       "context": $merge([beckn.context, { "action": "on_init", "timestamp": $now() }]),
       "message": {
