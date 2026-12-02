@@ -30,6 +30,13 @@ paths:
               properties:
                 beneficiaryId:
                   type: integer
+                  # The same hint the query parameter below carries. Without it
+                  # the tool sees a required field it has no rule for filling
+                  # and refuses the call before it is made: "beneficiaryId
+                  # (wants no x-oan-from hint)". Declaring the field in two
+                  # places means declaring the hint in both.
+                  x-oan-from: beneficiary.id
+                  x-oan-as: string
                   description: The beneficiary whose tickets are listed.
       x-oan-binding:
         descriptorCode: aif-support-tickets
