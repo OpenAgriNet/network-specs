@@ -1,37 +1,47 @@
 openapi: 3.1.1
 info:
-  title: aif/tickets native requests (implementation draft)
-  version: 0.2.0-draft
+  title: aif/tickets native requests
+  version: 0.2.0
   x-contract-role: provider-native
 servers:
 - url: https://provider.example.invalid
   description: Non-routable placeholder; configure the provider service base URL.
-x-draft:
-  catalogCandidate:
-    descriptorCode: aif-tickets
-    resourceType: openagrinet:Grievance
-    informationMode: OnDemand
-    publicationStatus: inactive-proposal
-    actions:
-    - action: status
-      operationRef: '#/paths/~1support-tickets/get'
-      variant: AifTickets
-      mapping: mappings/status.yaml
-  proposedActions:
-  - status
-  needsConfirmation:
-  - Pin deployed revision; validate sanitized success and failure responses and session
-    handling before activation.
 paths:
   "/support-tickets":
     get:
       operationId: AifTickets
-      description: 'grievance_status: beneficiary_id → beneficiaryId. Query and JSON
-        body are identical. A string instead of an array can mean no tickets; an object
-        with Message signals failure. No filing call.'
+      description: 'grievance_status: beneficiary_id → beneficiaryId. The parameter
+        travels in the JSON body, not the query. A string instead of an array can mean
+        no tickets; an object with Message signals failure. No filing call.'
       x-source: https://github.com/OpenAgriNet/bharat-provider-backend/blob/dev/src/services/aif/aif.service.ts#L225
-      x-mappings:
-      - mappings/status.yaml
+      x-oan-mapping: {href: ./mappings/status.yaml, status: existing}
+      # Same shape as the loan status call: AIF reads the parameter from the
+      # body of a GET and answers 400 "Request body is empty." without one,
+      # and refuses POST with 405. Verified against the provider on
+      # 2026-12-01, where body alone returned the no-tickets string. Declaring
+      # the requestBody is what tells the adapter to send one.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [beneficiaryId]
+              properties:
+                beneficiaryId:
+                  type: integer
+                  # The same hint the query parameter below carries. Without it
+                  # the tool sees a required field it has no rule for filling
+                  # and refuses the call before it is made: "beneficiaryId
+                  # (wants no x-oan-from hint)". Declaring the field in two
+                  # places means declaring the hint in both.
+                  x-oan-from: beneficiary.id
+                  x-oan-as: string
+                  description: The beneficiary whose tickets are listed.
+      x-oan-binding:
+        descriptorCode: aif-support-tickets
+        resourceType: openagrinet:Grievance
+        action: status
       responses:
         '200':
           description: Native success payload; examples are synthetic.
@@ -60,12 +70,17 @@ paths:
       - name: beneficiaryId
         in: query
         required: true
+        x-oan-from: beneficiary.id
+        # Bound to the session the loan capability bought; bindings read text only.
+        x-oan-as: string
         schema:
-          type: integer
+          "$ref": "#/components/schemas/AifBeneficiaryId"
         example: 101
       x-client-body: Same JSON fields as query; existing client sends both.
 components:
   schemas:
+    AifBeneficiaryId:
+      type: integer
     AifTicketsResponse:
       anyOf:
       - type: array
