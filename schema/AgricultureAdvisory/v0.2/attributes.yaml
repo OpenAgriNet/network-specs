@@ -15,6 +15,18 @@ components:
       x-jsonld:
         "@context": "https://openagrinet.github.io/network-specs/schema/AgricultureAdvisory/v0.2/context.jsonld"
         "@type": openagrinet:AgricultureAdvisory
+      # informationMode below is a CATALOG fact. Without this a select -- which
+      # carries none -- is validated against the catalog schema and refused for
+      # not being a catalog. Same entry as the other v0.2 packs.
+      x-oan-schema-by-action:
+        init: AgricultureAdvisoryCall
+        confirm: AgricultureAdvisoryCall
+        select: AgricultureAdvisoryCall
+        status: AgricultureAdvisoryCall
+        on_init: AgricultureAdvisoryCall
+        on_confirm: AgricultureAdvisoryCall
+        on_select: AgricultureAdvisoryCall
+        on_status: AgricultureAdvisoryCall
       allOf:
         - $ref: "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgricultureResourceFields"
         - type: object
@@ -232,6 +244,37 @@ components:
             forecastHorizon: [weatherInformed]
             weatherBasis: [weatherInformed]
 
+    AgricultureAdvisoryCall:
+      description: >
+        A request or response payload for one of this capability's actions. v0.2
+        leaves operation-specific validation to the Provider API contract that
+        the catalog's actions[].operationRef names, so this checks only that the
+        payload claims this pack and this type.
+      type: object
+      required: ["@context", "@type"]
+      properties:
+        "@context":
+          description: This pack's JSON-LD context.
+          type: string
+          minLength: 1
+        "@type":
+          description: This pack's OAN type, alone or alongside the Provider's own types.
+          oneOf:
+            - type: string
+              const: openagrinet:AgricultureAdvisory
+            - type: array
+              minItems: 2
+              uniqueItems: true
+              contains:
+                const: openagrinet:AgricultureAdvisory
+              items:
+                oneOf:
+                  - const: openagrinet:AgricultureAdvisory
+                  - type: string
+                    minLength: 1
+                    not:
+                      pattern: "^openagrinet:"
+      additionalProperties: true
     AgriculturalApplicability:
       type: array
       minItems: 1

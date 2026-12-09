@@ -49,7 +49,7 @@
               ],
               "actions": [
                 {
-                  "action": "discover",
+                  "action": "select",
                   "operationRef": "https://openagrinet.github.io/network-specs/api/external/knowledge/search/v0.2/openapi.yaml#/paths/~1search/post"
                 }
               ],
