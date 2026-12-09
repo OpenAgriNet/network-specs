@@ -72,12 +72,18 @@ response: |
     $pmfbyMessage := $isText(response.error) ? $trim(response.error);
     $isVerified := response.status = true and response.data.verified = true;
     $isCallerFault := $exists($pmfbyMessage) and $contains($lowercase($pmfbyMessage), $KNOWN_REFUSALS);
-    /* PMFBY sends it as a digit string on one deployment and a number on
+    /* Production verifyMobile answers only {"verified": true} with no farmerID.
+       The farmerID comes from the farmerMobileExists follow-up the adapter runs
+       after a verified OTP, injected here under _farmer. See migration-plan
+       item 7. Falls back to response.data.farmerID so a deployment where
+       verifyMobile does carry the id (or the follow-up is not wired) still
+       works. It arrives as a digit string on one deployment and a number on
        another, so it is read as either and carried as a string. */
+    $resolved := $exists(response.`_farmer`.data.result.farmerID)
+      ? response.`_farmer`.data.result.farmerID
+      : response.data.farmerID;
     $farmerId := $asText(
-      $type(response.data.farmerID) = "number"
-        ? $string(response.data.farmerID)
-        : response.data.farmerID);
+      $type($resolved) = "number" ? $string($resolved) : $resolved);
 
     /* Output */
     $isVerified and $exists($farmerId)
