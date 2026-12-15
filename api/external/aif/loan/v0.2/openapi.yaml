@@ -1,0 +1,198 @@
+openapi: 3.1.1
+info:
+  title: aif/loan native requests
+  version: 0.2.0
+  x-contract-role: provider-native
+servers:
+- url: https://provider.example.invalid
+  description: Non-routable placeholder; configure the provider service base URL.
+paths:
+  "/validate_beneficiaries/":
+    post:
+      operationId: AifValidateBeneficiary
+      description: 'get_otp: beneficiary_id → beneficiaryId (number). No OTP on start.'
+      x-source: https://github.com/OpenAgriNet/bharat-provider-backend/blob/dev/src/services/aif/aif.service.ts#L137
+      x-oan-mapping: {href: ./mappings/init.yaml, status: existing}
+      x-oan-binding:
+        descriptorCode: aif-loan-status
+        resourceType: openagrinet:SchemeApplication
+        action: init
+      responses:
+        '200':
+          description: Native success payload; examples are synthetic.
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/AifStartResponseVariants"
+              examples:
+                AifStart:
+                  value:
+                    Success: true
+                    MobileNumber: masked
+                    Message: OTP sent
+                AifVerify:
+                  value:
+                    Success: true
+                    Token: "<redacted>"
+                    ExpiresIn: 3600
+                    Beneficiary:
+                      Beneficiary_Name: Example
+        default:
+          description: Provider error or unconfirmed result. Do not treat as a successful
+            callback.
+      security:
+      - apiKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/AifStartRequestVariants"
+            examples:
+              AifStart:
+                value:
+                  beneficiaryId: 101
+              AifVerify:
+                value:
+                  beneficiaryId: 101
+                  otp: '000000'
+  "/Status":
+    get:
+      operationId: AifLoan
+      description: 'loan_status: loan_application_number → loanApplicationNumber.
+        Verified beneficiary selects session; it is not sent here. The parameter
+        travels in the JSON body, not the query. Object with Message may
+        signal failure even on 200.'
+      x-source: https://github.com/OpenAgriNet/bharat-provider-backend/blob/dev/src/services/aif/aif.service.ts#L200
+      x-oan-mapping: {href: ./mappings/status.yaml, status: existing}
+      # AIF reads this parameter from the body of a GET and answers 400
+      # "Request body is empty." without one; POST is refused 405, so the body
+      # on GET is the only shape it accepts. Verified against the provider on
+      # 2026-12-01, where body alone returned "Draft". OpenAPI 3.1 allows a
+      # requestBody on GET, and declaring it here is what tells the adapter to
+      # send one -- the method alone would say not to.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [loanApplicationNumber]
+              properties:
+                loanApplicationNumber:
+                  type: integer
+                  description: The loan application to report on.
+      x-oan-binding:
+        descriptorCode: aif-loan-status
+        resourceType: openagrinet:SchemeApplication
+        action: status
+      x-oan-request-attributes:
+        description: >
+          What the status call carries at the Beckn layer beside the query
+          parameter. beneficiaryId is not sent to AIF at all -- it is the value
+          the adapter binds the verified session to, so a transaction id alone
+          cannot ask after someone else's loan.
+        schema:
+          type: object
+          required: [beneficiaryId]
+          properties:
+            beneficiaryId:
+              type: integer
+              x-oan-from: beneficiary.id
+              x-oan-as: string
+      responses:
+        '200':
+          description: Native success payload; examples are synthetic.
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/AifLoanResponse"
+              examples:
+                AifLoan:
+                  value: Disbursed
+        default:
+          description: Provider error or unconfirmed result. Do not treat as a successful
+            callback.
+      security:
+      - apiKey: []
+        session: []
+      parameters:
+      - name: loanApplicationNumber
+        in: query
+        required: true
+        x-oan-from: application.id
+        schema:
+          "$ref": "#/components/schemas/AifLoanApplicationNumber"
+        example: 201
+      x-client-body: Same JSON fields as query; existing client sends both.
+components:
+  schemas:
+    AifLoanApplicationNumber:
+      type: integer
+    AifStartRequest:
+      type: object
+      properties:
+        beneficiaryId:
+          type: integer
+          x-oan-from: beneficiary.id
+          # The adapter binds AIF's session to this value and binds on text only,
+          # so it travels as a string and the mapping casts it back.
+          x-oan-as: string
+      required:
+      - beneficiaryId
+    AifStartResponse:
+      type: object
+      properties:
+        Success:
+          type: boolean
+        MobileNumber:
+          type: string
+        Message:
+          type: string
+    AifVerifyRequest:
+      type: object
+      properties:
+        beneficiaryId:
+          type: integer
+          x-oan-from: beneficiary.id
+          # The adapter binds AIF's session to this value and binds on text only,
+          # so it travels as a string and the mapping casts it back.
+          x-oan-as: string
+        otp:
+          type: string
+          x-oan-from: challenge.otp
+      required:
+      - beneficiaryId
+      - otp
+    AifStartRequestVariants:
+      anyOf:
+      - "$ref": "#/components/schemas/AifStartRequest"
+      - "$ref": "#/components/schemas/AifVerifyRequest"
+    AifVerifyResponse:
+      type: object
+      properties:
+        Success:
+          type: boolean
+        Token:
+          type: string
+        ExpiresIn:
+          type: integer
+        Beneficiary:
+          type: object
+          properties:
+            Beneficiary_Name:
+              type: string
+    AifStartResponseVariants:
+      anyOf:
+      - "$ref": "#/components/schemas/AifStartResponse"
+      - "$ref": "#/components/schemas/AifVerifyResponse"
+    AifLoanResponse:
+      type: string
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: apiKey
+    session:
+      type: http
+      scheme: bearer

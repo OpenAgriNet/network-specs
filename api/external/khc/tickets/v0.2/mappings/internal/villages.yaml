@@ -1,0 +1,26 @@
+status: source-traced
+deployable: false
+advertised: false
+action: internal
+native:
+  method: GET
+  path: "/v1/state/reference/villages"
+  placement: query
+  requestExample:
+    subDistrictId: 1
+  headers:
+    Authorization: ApiKey <configured key>
+source: https://github.com/OpenAgriNet/bharat-provider-backend/blob/dev/src/services/khc/khc.service.ts#L447
+caller: https://github.com/OpenAgriNet/bharat-oan-api/blob/bh-main/agents/tools/khc.py#L635
+behavior: Reference data for location, grievance options and filing; use provider
+  IDs from lookup. Legacy name/page filter the lookup; not native HTTP parameters.
+responseExample:
+  status: 200 OK
+  data:
+  - villageid: 1
+    villagename: Example
+missing:
+- How many rows each list returns. The provider pages and filters nothing --
+  KHC answers with the whole list and the legacy caller slices it fifty at a
+  time in memory -- so a published catalog has to carry every row or none.
+  Source cannot answer the size; only a live call can.
