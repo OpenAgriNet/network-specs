@@ -14,7 +14,8 @@ paths:
       operationId: getNearbyMandiPrices
       x-oan-mapping:
         href: ./mappings/select.yaml
-        status: incomplete
+        status: existing
+        scope: adapter-action
       x-oan-binding:
         descriptorCode: agmarknet-nearby-prices
         resourceType: openagrinet:MandiPrice

@@ -4,7 +4,7 @@ request: |
   (
     $ca := beckn.message.contract.commitments[0].commitmentAttributes;
     $exists($ca.enrolmentId)
-    /* Types: identityType and mobileType in Grievance/otp.go; keep them together. */
+    /* Types: otpVerifyIdentityFrom in pmkisan.yaml; keep them together. */
     ? { "Types": "Ben_id", "Values": $ca.enrolmentId }
     : { "Types": "Mobile", "Values": $ca.applicant.mobile }
   )
@@ -29,9 +29,31 @@ response: |
     $ca := $commitment.commitmentAttributes;
 
     $otpWindowMillis := 10 * 60 * 1000;
+    /* A 200 carrying Rsponce False is PM-KISAN answering and saying no: it
+       holds no record for the identifier asked about. An outage does not look
+       like this -- it is a non-2xx or no answer at all, and the adapter
+       reports those before the mapping runs. Calling this one unavailable told
+       the farmer to try again later, which can never succeed for a number that
+       is simply wrong, and lost the refusal v1 gives today.
+
+       The wording is ours. PM-KISAN answers both an unknown and a malformed
+       identifier with "Object reference not set to an instance of an object.",
+       a .NET fault that names nothing a farmer could act on, so it is kept as
+       the cause for diagnosis and never shown. Observed against the provider,
+       2026-12-01. */
+    $asked := $exists($ca.enrolmentId) ? $string($ca.enrolmentId) : "";
+    $saidWhat := $exists(response.Message) ? $string(response.Message)
+      : $exists(response.message) ? $string(response.message);
     $not($sent)
-    ? { "_error": { "status": 502, "code": "NET_DOWNSTREAM_UNAVAILABLE",
-                    "message": "PM-KISAN could not send the OTP" } }
+    ? { "_error": {
+          "status": 400, "code": "BIZ_GENERIC_ERROR",
+          "message": $asked != ""
+            ? "No record was found for the PM-KISAN registration number " & $asked
+              & ". Please check the number and share it again."
+            : "No record was found for that PM-KISAN registration number or mobile. Please check it and share it again.",
+          "path": "$.message.contract.commitments[0].commitmentAttributes."
+            & ($asked != "" ? "enrolmentId" : "applicant.mobile"),
+          "cause": $saidWhat } }
     : {
       "context": $merge([beckn.context, { "action": "on_init", "timestamp": $now() }]),
       "message": {
