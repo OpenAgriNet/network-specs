@@ -79,9 +79,46 @@ def release_picker(current, relative, targets, artifacts):
         page = relative if (artifacts / target['artifact'] / relative).is_file() else Path('schema/index.html')
         url = target['base'].rstrip('/') + '/' + quote(page.as_posix().removesuffix('index.html') if page.name == 'index.html' else page.as_posix())
         options.append(f'<option value="{url}"{selected}>{label}</option>')
-    return ('<label style="display:inline-flex;align-items:center;gap:.4rem;color:#dce4ef;font-size:.875rem">Release '
-            '<select style="font:inherit;color:white;background:#14213d;border:1px solid #8494ae;border-radius:4px;padding:3px 6px" '
-            'onchange="location.assign(this.value)">' + ''.join(options) + '</select></label>')
+    return (f'<nav class="versions" id="release-picker" aria-label="Site versions">'
+            f'<a href="{BASE}/previews/">Previews</a>'
+            '<select aria-label="Switch version" onchange="location.assign(this.value)">'
+            + ''.join(options) + '</select></nav>')
+
+
+def revision(sha):
+    return f'<a class="revision" href="https://github.com/OpenAgriNet/network-specs/commit/{sha}">{sha[:12]}</a>'
+
+
+def directory_page(output, preview, releases, branches):
+    title = 'Branch previews' if preview else 'Releases'
+    intro = ('Review work in progress. Each preview updates when its branch changes.' if preview
+             else 'Choose a tagged version for a stable reference. Main follows the latest changes.')
+    tabs = ''.join(f'<a href="{BASE}/{key}/" aria-current="{state}">{name} <span>{count}</span></a>'
+                   for key, name, count, state in [
+                       ('releases', 'Releases', len(releases), 'false' if preview else 'page'),
+                       ('previews', 'Previews', len(branches), 'page' if preview else 'false')])
+    rows = []
+    for e in branches if preview else releases:
+        name = html.escape(e['branch' if preview else 'tag'])
+        url = html.escape(e['url'], quote=True)
+        rows.append(f'<li><a class="version-name" href="{url}">{name}</a>{revision(e["commit"])}'
+                    f'<a class="schema-link" aria-label="Schemas for {name}" href="{url}schema/">Schemas</a></li>')
+    if not rows:
+        rows.append(f'<li>No {title.lower()} available yet.</li>')
+    home = output / 'index.html'
+    header = re.search(r'<header\b.*?</header>', home.read_text(), re.S) if home.is_file() else None
+    robots = '<meta name="robots" content="noindex,nofollow">' if preview else ''
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">{robots}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · OpenAgriNet</title><link rel="stylesheet" href="{BASE}/assets/css/style.css">
+{STYLE}</head><body><a class="skip-link" href="#content">Skip to content</a>
+{header[0] if header else ''}
+<main id="content" class="version-index"><h1>{title}</h1><p>{intro}</p>
+<nav aria-label="Site versions">{tabs}<a href="{BASE}/">Open Main</a></nav>
+<ul>{''.join(rows)}</ul></main></body></html>"""
+
+
+STYLE = f'<link rel="stylesheet" href="{BASE}/versions.css">'
 
 
 def assemble(matrix, artifacts, output):
@@ -97,25 +134,27 @@ def assemble(matrix, artifacts, output):
         # Add navigation after building so older tags need no layout changes.
         for page in destination.rglob('*.html'):
             text = page.read_text()
-            nav = re.search(r'<nav\b[^>]*class="site-nav"[^>]*>', text)
+            nav = re.search(r'<div\b[^>]*class="site-footer__inner"[^>]*>.*?(?=</div>)', text, re.S)
             if nav:
                 picker = release_picker(entry, page.relative_to(destination), targets, artifacts)
-                page.write_text(text[:nav.end()] + picker + text[nav.end():])
+                text = text[:nav.end()] + picker + text[nav.end():]
+            page.write_text(text.replace('</head>', STYLE + '</head>', 1))
         if entry['branch'] == 'main':
             continue
         base = entry['base']
         release = entry.get('release', False)
         label, index = ('Release', 'releases') if release else ('Preview', 'previews')
-        banner = (f'<aside class="preview-banner" style="padding:12px;background:#fff3cd;color:#222">'
-            f'{label}: {html.escape(entry["branch"])} · {entry["sha"][:12]} · '
-            f'<a href="{BASE}/">Production</a> · <a href="{BASE}/{index}/">All {index}</a></aside>')
+        banner = (f'<aside class="version-strip {index}"><div>'
+            f'<strong>{label}: {html.escape(entry["branch"])}</strong>{revision(entry["sha"])}'
+            f'<a href="{BASE}/{index}/">All {index}</a><a href="{BASE}/">Open Main</a></div></aside>')
         for path in destination.rglob('*'):
             if path.is_file() and path.suffix.lower() in TEXT:
                 text = path.read_text()
                 for directory in ('schema', 'api', 'api-schemas', 'api-specs'):
                     text = text.replace(f'{ORIGIN}{BASE}/{directory}/', f'{ORIGIN}{base}/{directory}/')
                 if path.suffix == '.html':
-                    text = re.sub(r'(<body\b[^>]*>)', lambda m: m[0] + banner, text, count=1)
+                    anchor = r'</header>' if '</header>' in text else r'<body\b[^>]*>'
+                    text = re.sub(anchor, lambda m: m[0] + banner, text, count=1)
                     if not release:
                         text = text.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1)
                 path.write_text(text)
@@ -125,8 +164,8 @@ def assemble(matrix, artifacts, output):
             manifest['previews'].append({'branch': entry['branch'], 'commit': entry['sha'], 'url': base + '/'})
     directory = output / 'releases'
     directory.mkdir(exist_ok=True)
-    links = ''.join(f'<li><a href="{e["url"]}">{e["tag"]}</a> <code>{e["commit"][:12]}</code></li>' for e in releases)
-    (directory / 'index.html').write_text(f'<!doctype html><title>Schema releases</title><h1>Schema releases</h1><a href="{BASE}/">Production</a><ul>{links}</ul>')
+    shutil.copyfile(Path(__file__).with_name('versions.css'), output/'versions.css')
+    (directory / 'index.html').write_text(directory_page(output, False, releases, manifest['previews']))
     (directory / 'manifest.json').write_text(json.dumps({'releases': releases}, indent=2) + '\n')
     previews = output / 'previews'
     previews.mkdir(exist_ok=True)
@@ -138,8 +177,7 @@ def assemble(matrix, artifacts, output):
         target = html.escape(entry['url'], quote=True)
         (previews / old).mkdir(exist_ok=True)
         (previews / old / 'index.html').write_text(f'<!doctype html><meta http-equiv="refresh" content="0;url={target}"><a href="{target}">Open preview</a>')
-    links = ''.join(f'<li><a href="{html.escape(e["url"], quote=True)}">{html.escape(e["branch"])}</a> <code>{e["commit"][:12]}</code></li>' for e in manifest['previews'])
-    (previews / 'index.html').write_text('<!doctype html><title>Branch previews</title><meta name="robots" content="noindex,nofollow"><h1>Branch previews</h1><p>Each preview uses its branch’s layouts and contracts.</p><ul>' + links + '</ul>')
+    (previews / 'index.html').write_text(directory_page(output, True, releases, manifest['previews']))
     (previews / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
 

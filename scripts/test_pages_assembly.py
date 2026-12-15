@@ -43,13 +43,15 @@ class AssemblyTests(unittest.TestCase):
                 self.assertEqual(e['sha'], sha)
                 site = root/e['artifact']/'schema'
                 site.mkdir(parents=True)
-                (site/'index.html').write_text('<body><nav class="site-nav"></nav>https://openagrinet.github.io/network-specs/schema/a</body>')
+                (site/'index.html').write_text('<body><div class="site-footer__inner"></div>https://openagrinet.github.io/network-specs/schema/a</body>')
                 if not e['path']:
-                    (site/'new.html').write_text('<nav class="site-nav"></nav>')
+                    (site/'new.html').write_text('<div class="site-footer__inner"></div>')
             assembly.assemble(matrix, root, root/'output')
             page = (root/'output/releases/v0.1/schema/index.html').read_text()
             self.assertIn('Release: v0.1', page)
             self.assertIn('value="/network-specs/releases/v0.1/schema/" selected>v0.1', page)
+            self.assertIn('>Previews</a>', page)
+            self.assertNotIn('>Releases</a>', page)
             self.assertIn('value="/network-specs/schema/">Main', page)
             self.assertIn('value="/network-specs/releases/v0.1/schema/"', (root/'output/schema/new.html').read_text())
             self.assertIn('selected disabled>Preview', (root/'output/previews/v0.1/schema/index.html').read_text())
