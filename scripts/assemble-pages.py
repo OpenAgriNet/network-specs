@@ -41,6 +41,16 @@ def plan():
             'artifact': 'site-' + hashlib.sha256(branch.encode()).hexdigest()})
     if not any(entry['branch'] == 'main' for entry in entries):
         raise ValueError('Missing production build')
+    main = next(e['sha'] for e in entries if e['branch'] == 'main')
+    tags = subprocess.check_output(['git', 'tag', '--merged', main, '--sort=-version:refname'], text=True)
+    for tag in tags.splitlines():
+        if not re.fullmatch(r'v[0-9]+\.[0-9]+(?:\.[0-9]+)?', tag):
+            continue
+        sha = subprocess.check_output(['git', 'rev-parse', f'refs/tags/{tag}^{{commit}}'], text=True).strip()
+        path = 'releases/' + tag
+        entries.append({'branch': tag, 'release': True, 'sha': sha, 'path': path,
+            'base': BASE + '/' + path,
+            'artifact': 'site-release-' + tag})
     return {'include': entries}
 
 
@@ -51,7 +61,7 @@ def copy_static(source, destination):
         if path.is_symlink() or not (path.is_file() or path.is_dir()):
             raise ValueError('Only regular files and directories may be published')
         relative = path.relative_to(source)
-        if relative.parts[0] == 'previews' or any(part.startswith('.') for part in relative.parts):
+        if relative.parts[0] in ('previews', 'releases') or any(part.startswith('.') for part in relative.parts):
             raise ValueError('Nested previews and hidden files may not be published')
         if path.is_file():
             target = destination / relative
@@ -64,15 +74,18 @@ def assemble(matrix, artifacts, output):
         raise ValueError('Output must be a fresh directory')
     entries = matrix['include']
     manifest = {'production': next(e['sha'] for e in entries if e['branch'] == 'main'), 'previews': []}
+    releases = []
     for entry in sorted(entries, key=lambda e: e['branch'] != 'main'):
         destination = output / entry['path']
         copy_static(artifacts / entry['artifact'], destination)
         if entry['branch'] == 'main':
             continue
         base = entry['base']
+        release = entry.get('release', False)
+        label, index = ('Release', 'releases') if release else ('Preview', 'previews')
         banner = (f'<aside class="preview-banner" style="padding:12px;background:#fff3cd;color:#222">'
-            f'Preview: {html.escape(entry["branch"])} · {entry["sha"][:12]} · '
-            f'<a href="{BASE}/">Production</a> · <a href="{BASE}/previews/">All previews</a></aside>')
+            f'{label}: {html.escape(entry["branch"])} · {entry["sha"][:12]} · '
+            f'<a href="{BASE}/">Production</a> · <a href="{BASE}/{index}/">All {index}</a></aside>')
         for path in destination.rglob('*'):
             if path.is_file() and path.suffix.lower() in TEXT:
                 text = path.read_text()
@@ -80,9 +93,18 @@ def assemble(matrix, artifacts, output):
                     text = text.replace(f'{ORIGIN}{BASE}/{directory}/', f'{ORIGIN}{base}/{directory}/')
                 if path.suffix == '.html':
                     text = re.sub(r'(<body\b[^>]*>)', lambda m: m[0] + banner, text, count=1)
-                    text = text.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1)
+                    if not release:
+                        text = text.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1)
                 path.write_text(text)
-        manifest['previews'].append({'branch': entry['branch'], 'commit': entry['sha'], 'url': base + '/'})
+        if release:
+            releases.append({'tag': entry['branch'], 'commit': entry['sha'], 'url': base + '/'})
+        else:
+            manifest['previews'].append({'branch': entry['branch'], 'commit': entry['sha'], 'url': base + '/'})
+    directory = output / 'releases'
+    directory.mkdir(exist_ok=True)
+    links = ''.join(f'<li><a href="{e["url"]}">{e["tag"]}</a> <code>{e["commit"][:12]}</code></li>' for e in releases)
+    (directory / 'index.html').write_text(f'<!doctype html><title>Schema releases</title><h1>Schema releases</h1><a href="{BASE}/">Production</a><ul>{links}</ul>')
+    (directory / 'manifest.json').write_text(json.dumps({'releases': releases}, indent=2) + '\n')
     previews = output / 'previews'
     previews.mkdir(exist_ok=True)
     for entry in manifest['previews']:

@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches-ignore: [main]
+    # Successful tag checks signal the existing main-only deploy workflow.
+    tags: ['v*']
   workflow_dispatch:
 permissions:
   contents: read

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import subprocess
 
 spec = importlib.util.spec_from_file_location('assembly', Path(__file__).with_name('assemble-pages.py'))
 assembly = importlib.util.module_from_spec(spec)
@@ -10,6 +11,45 @@ spec.loader.exec_module(assembly)
 
 
 class AssemblyTests(unittest.TestCase):
+    def test_release_and_same_named_branch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+            git('init', '-q')
+            (root/'schema').mkdir()
+            (root/'schema/profile.json').write_text('{}')
+            git('add', 'schema')
+            # Build a throwaway history without signing or creating a user commit.
+            from unittest.mock import patch
+            with patch.dict('os.environ', GIT_AUTHOR_NAME='Test', GIT_AUTHOR_EMAIL='test@example.org',
+                            GIT_COMMITTER_NAME='Test', GIT_COMMITTER_EMAIL='test@example.org'):
+                sha = git('commit-tree', git('write-tree'), '-m', 'fixture')
+                other = git('commit-tree', git('write-tree'), '-m', 'unmerged')
+                tag = subprocess.check_output(['git', 'mktag'], cwd=root, text=True,
+                    input=f'object {sha}\ntype commit\ntag v0.1\ntagger Test <test@example.org> 1700000000 +0000\n\nfixture\n')
+                git('update-ref', 'refs/tags/v0.1', tag.strip())
+                git('update-ref', 'refs/tags/v1.2.3', sha)
+                git('update-ref', 'refs/tags/v2.0', other)
+                git('update-ref', 'refs/tags/v1-dev', sha)
+            for name in ('main', 'v0.1'):
+                git('update-ref', 'refs/remotes/origin/' + name, sha)
+            run = subprocess.check_output
+            with patch.object(assembly.subprocess, 'check_output', side_effect=lambda args, **kw: run(args, cwd=root, **kw)):
+                matrix = assembly.plan()
+            entries = matrix['include']
+            self.assertEqual({e['path'] for e in entries}, {'', 'previews/v0.1', 'releases/v0.1', 'releases/v1.2.3'})
+            for e in entries:
+                self.assertEqual(e['sha'], sha)
+                site = root/e['artifact']/'schema'
+                site.mkdir(parents=True)
+                (site/'index.html').write_text('<body>https://openagrinet.github.io/network-specs/schema/a</body>')
+            assembly.assemble(matrix, root, root/'output')
+            page = (root/'output/releases/v0.1/schema/index.html').read_text()
+            self.assertIn('Release: v0.1', page)
+            self.assertIn('/releases/v0.1/schema/a', page)
+            self.assertEqual(len(json.loads((root/'output/previews/manifest.json').read_text())['previews']), 1)
+
     def test_branch_paths(self):
         self.assertEqual(assembly.branch_path('fix/a'), 'fix/a')
         for branch in ('../a', '/a', 'a//b', 'a\\b', 'index.html', 'manifest.json/a'):
