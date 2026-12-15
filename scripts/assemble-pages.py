@@ -69,15 +69,38 @@ def copy_static(source, destination):
             shutil.copyfile(path, target)
 
 
+def release_picker(current, relative, targets, artifacts):
+    options = []
+    if current not in targets:
+        options.append('<option selected disabled>Preview</option>')
+    for target in targets:
+        label = target['branch'] if target.get('release') else 'Main'
+        selected = ' selected' if current == target else ''
+        page = relative if (artifacts / target['artifact'] / relative).is_file() else Path('schema/index.html')
+        url = target['base'].rstrip('/') + '/' + quote(page.as_posix().removesuffix('index.html') if page.name == 'index.html' else page.as_posix())
+        options.append(f'<option value="{url}"{selected}>{label}</option>')
+    return ('<label style="display:inline-flex;align-items:center;gap:.4rem;color:#dce4ef;font-size:.875rem">Release '
+            '<select style="font:inherit;color:white;background:#14213d;border:1px solid #8494ae;border-radius:4px;padding:3px 6px" '
+            'onchange="location.assign(this.value)">' + ''.join(options) + '</select></label>')
+
+
 def assemble(matrix, artifacts, output):
     if output.exists():
         raise ValueError('Output must be a fresh directory')
     entries = matrix['include']
     manifest = {'production': next(e['sha'] for e in entries if e['branch'] == 'main'), 'previews': []}
     releases = []
+    targets = [e for e in entries if e['branch'] == 'main'] + [e for e in entries if e.get('release')]
     for entry in sorted(entries, key=lambda e: e['branch'] != 'main'):
         destination = output / entry['path']
         copy_static(artifacts / entry['artifact'], destination)
+        # Add navigation after building so older tags need no layout changes.
+        for page in destination.rglob('*.html'):
+            text = page.read_text()
+            nav = re.search(r'<nav\b[^>]*class="site-nav"[^>]*>', text)
+            if nav:
+                picker = release_picker(entry, page.relative_to(destination), targets, artifacts)
+                page.write_text(text[:nav.end()] + picker + text[nav.end():])
         if entry['branch'] == 'main':
             continue
         base = entry['base']
