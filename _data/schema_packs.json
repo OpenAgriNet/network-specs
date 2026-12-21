@@ -853,6 +853,42 @@
     ],
     "fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -3047,6 +3083,42 @@
     ],
     "fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -3897,6 +3969,42 @@
     ],
     "pack_fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -4077,6 +4185,42 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "actions",
         "type": "array<object>",
@@ -7468,6 +7612,42 @@
     ],
     "pack_fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "scheme",
         "type": "object",
         "requirement": "Always",
@@ -7795,6 +7975,42 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "scheme",
         "type": "object",
@@ -10139,6 +10355,42 @@
     ],
     "fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -12275,6 +12527,42 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "actions",
         "type": "array<object>",
@@ -14544,6 +14832,42 @@
     ],
     "fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -16576,6 +16900,42 @@
     ],
     "pack_fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "scheme",
         "type": "object",
         "requirement": "Always",
@@ -16795,6 +17155,42 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "scheme",
         "type": "object",
@@ -19579,6 +19975,42 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.",
+        "constraints": "additionalProperties: false",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Inline Markdown describing when and how to use this resource.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "At least one of text or url",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "actions",
         "type": "array<object>",

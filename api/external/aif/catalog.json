@@ -45,6 +45,9 @@
             "resourceAttributes": {
               "@context": "https://openagrinet.github.io/network-specs/schema/SchemeApplication/v0.2/context.jsonld",
               "@type": "openagrinet:SchemeApplication",
+              "agentSkill": {
+                "text": "# AIF loan status\n\nUse this for a farmer's own Agriculture Infrastructure Fund loan application. For example: “Has my AIF loan been approved?” or “मेरे AIF ऋण आवेदन की स्थिति क्या है?” For an existing complaint use AIF support ticket status instead. This service cannot explain eligibility or submit a new application.\n\n## Verify the beneficiary\n\n1. Ask for one number at a time. Use only an explicitly supplied AIF beneficiary ID. Never infer it from the length of an OTP or application number.\n2. Reuse a valid verified session for the same beneficiary in this conversation. Otherwise use `init` with the beneficiary ID alone, even if the farmer gave it in the first message.\n3. Only after a successful send, ask for the six-digit OTP. If the provider returns a masked mobile number, copy it exactly. Never invent it or include the beneficiary ID in the reply.\n4. Use `init` again with the same ID and the fresh OTP. Never echo or reuse the code. Wait for successful verification before proceeding.\n\n## Check the application\n\nAsk for the loan application number if missing. Do not reject it based on length. Use `status` with the verified beneficiary ID and application number. Explain only the result returned for this lookup, in the farmer's language. Cite **Source: AIF Portal** with the result, not during verification.\n\n## If the lookup fails\n\nNever guess a status. Restart verification if the session expired. If the provider says retrying cannot succeed, explain the failure without offering another attempt."
+              },
               "informationMode": "OnDemand",
               "scheme": {
                 "code": "AIF",

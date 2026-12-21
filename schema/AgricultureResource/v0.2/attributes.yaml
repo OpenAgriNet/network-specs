@@ -80,6 +80,25 @@ components:
                     not:
                       pattern: "^openagrinet:"
       additionalProperties: true
+    AgentSkill:
+      description: Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.
+      type: object
+      additionalProperties: false
+      anyOf:
+        - required: [text]
+        - required: [url]
+      properties:
+        text:
+          type: string
+          contentMediaType: text/markdown
+          pattern: '\S'
+          description: Inline Markdown describing when and how to use this resource.
+        url:
+          type: string
+          format: uri
+          pattern: '^https://[^\s/?#@]+(?:[/?#][^\s]*)?$'
+          description: Public HTTPS URL returning Markdown.
+
     AgricultureResourceFields:
       type: object
       required: [informationMode, subjectCategories]
@@ -89,6 +108,9 @@ components:
             required: [informationMode]
           then: {required: [actions]}
       properties:
+        agentSkill:
+          $ref: "#/components/schemas/AgentSkill"
+          x-jsonld-id: "openagrinet:agentSkill"
         actions:
           type: array
           minItems: 1

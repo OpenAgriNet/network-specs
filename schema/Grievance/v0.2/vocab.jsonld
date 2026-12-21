@@ -11,6 +11,12 @@
       "rdfs:comment": "A complaint raised against a government scheme, filed on demand and answered directly. One scheme per payload, named by scheme.code."
     },
     {
+      "@id": "openagrinet:agentSkill",
+      "@type": "rdfs:Property",
+      "rdfs:label": "Agent skill",
+      "rdfs:comment": "Provider guidance for using this resource, supplied as inline Markdown, a link to Markdown, or both."
+    },
+    {
       "@id": "openagrinet:informationMode",
       "@type": "rdfs:Property",
       "rdfs:label": "information mode",

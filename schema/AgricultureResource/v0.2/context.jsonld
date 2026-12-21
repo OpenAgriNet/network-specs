@@ -17,6 +17,13 @@
           }
         }
       },
+      "agentSkill": {
+        "@id": "openagrinet:agentSkill",
+        "@context": {
+          "text": "https://schema.org/text",
+          "url": {"@id": "https://schema.org/url", "@type": "@id"}
+        }
+      },
       "informationMode": "openagrinet:informationMode",
       "subjectCategories": {
         "@id": "openagrinet:subjectCategories",

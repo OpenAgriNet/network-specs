@@ -3,6 +3,13 @@
     "@version": 1.1,
     "openagrinet": "https://openagrinet.github.io/network-specs/vocab#",
     "Grievance": "openagrinet:Grievance",
+    "agentSkill": {
+      "@id": "openagrinet:agentSkill",
+      "@context": {
+        "text": "https://schema.org/text",
+        "url": {"@id": "https://schema.org/url", "@type": "@id"}
+      }
+    },
     "informationMode": "openagrinet:informationMode",
     "actions": {
       "@id": "openagrinet:publishedAction",

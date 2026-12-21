@@ -43,6 +43,9 @@
             "resourceAttributes": {
               "@context": "https://openagrinet.github.io/network-specs/schema/MandiPrice/v0.2/context.jsonld",
               "@type": "openagrinet:MandiPrice",
+              "agentSkill": {
+                "url": "https://raw.githubusercontent.com/OpenAgriNet/network-specs/main/api/external/agmarknet/market-prices/v0.2/skill.md"
+              },
               "informationMode": "OnDemand",
               "subjectCategories": [
                 "Market"
