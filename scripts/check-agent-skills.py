@@ -28,16 +28,20 @@ def main():
     catalog = json.loads((aif / "catalog.json").read_text())
     resources = [r["resourceAttributes"] for r in catalog["message"]["catalogs"][0]["resources"]]
     raw = "https://raw.githubusercontent.com/OpenAgriNet/network-specs/main/"
-    loan = next(r["resourceAttributes"] for r in catalog["message"]["catalogs"][0]["resources"]
-                if r["descriptor"]["code"] == "aif-loan-status")
-    assert set(loan["agentSkill"]) == {"text"}
+    languages = set("as bn en gu hi kn mai ml mr or pa ta te".split())
+    for attrs in resources:
+        instructions = attrs["agentSkill"]["instructions"]
+        assert set(instructions) == languages
+        assert all(entry["text"].strip() for entry in instructions.values())
     mandi = ROOT / "api/external/agmarknet"
-    market_skill = mandi / "market-prices/v0.2/skill.md"
-    assert market_skill.read_text().strip()
+    selection_doc = mandi / "market-prices/v0.2/selection.md"
+    assert selection_doc.read_text().strip()
     markets = json.loads((mandi / "catalog.json").read_text())["message"]["catalogs"]
     selected = next(r["resourceAttributes"] for c in markets for r in c["resources"]
                     if r["descriptor"]["code"] == "agmarknet-market-prices")
-    assert selected["agentSkill"] == {"url": raw + market_skill.relative_to(ROOT).as_posix()}
+    assert selected["agentSkill"]["url"] == raw + selection_doc.relative_to(ROOT).as_posix()
+    english = selected["agentSkill"]["instructions"]["en"]
+    assert set(english) == {"text"} and english["text"].strip()
     resources.append(selected)
     for pack, example in (("AgricultureResource", "general-agriculture"),
                           ("AgricultureAdvisory", "applicability-cotton-sowing-window")):
@@ -51,12 +55,21 @@ def main():
         validator.validate({k: v for k, v in attrs.items() if k != "agentSkill"})
         inline = {"text": "# Lookup\nAsk for the crop."}
         link = {"url": "https://example.org/skill.md"}
-        for skill in (inline, link, {**inline, **link}):
+        selection = {"text": "Use for crop lookups."}
+        validator.validate({**attrs, "agentSkill": selection})
+        validator.validate({**attrs, "agentSkill": {**selection, **link}})
+        for entry in (inline, link, {**inline, **link}):
+            skill = {**selection, "instructions": {"hi-IN": entry, "en": inline}}
             validator.validate({**attrs, "agentSkill": skill})
-        for invalid in (None, "bare string", [], {}, {"text": "  "}, {"url": "http://example.org"},
-                        {"url": "relative.md"}, {**link, "text": ""}, {**inline, "url": "http://example.org"},
-                        {**inline, "extra": True}):
+        for invalid in (None, "bare string", [], {}, {"text": "  "}, link, {**link, "text": ""},
+                        {**selection, "url": "http://example.org"}, {**selection, "url": "relative.md"},
+                        {"instructions": {"en": inline}}, {**selection, "extra": True}):
             assert not validator.is_valid({**attrs, "agentSkill": invalid}), (name, invalid)
+        for invalid in ({}, [], {"hi_IN": inline}, {"en": {}}, {"en": "bare"},
+                        {"en": {"extra": True}}, {"en": {"text": " "}}, {"en": {"url": "http://example.org"}},
+                        {"en": {"url": "relative.md"}}, {"en": {**link, "extra": True}}):
+            skill = {**selection, "instructions": invalid}
+            assert not validator.is_valid({**attrs, "agentSkill": skill}), (name, invalid)
     print(f"Checked inline, hosted, combined, absent and invalid skills on {len(resources)} resources.")
 
 

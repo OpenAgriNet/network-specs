@@ -23,12 +23,14 @@ Every `OnDemand` resource lists its supported Beckn actions in `resourceAttribut
 
 ## Agent guidance
 
-The optional `resourceAttributes.agentSkill` object contains nonblank Markdown in `text`, a public HTTPS `url` for Markdown, or both. Use `descriptor.shortDesc` to shortlist resources. When both fields are present, the linked document supplements the inline guidance.
+When a provider publishes `resourceAttributes.agentSkill`, its required `text` tells the agent when to select this resource. Include enough information to choose without fetching a document. The optional `url` can supply additional selection examples. A simple lookup may need nothing else.
+
+After selection, read the optional `instructions` map. Match the conversation’s BCP 47 tag case-insensitively, then its primary language, then `en`. For example, try `hi-IN`, `hi`, then `en`. If none matches, use the published actions and their contracts without assuming a workflow. Each entry provides Markdown `text`, an HTTPS `url`, or both. A linked document supplements the inline instructions. The tags describe instructions, not the languages the service supports.
 
 Two catalogs illustrate how to publish a skill:
 
-- [AIF loan status](../../../api/external/aif/catalog.json) uses `text` for verification and the status lookup.
-- [Mandi prices](../../../api/external/agmarknet/catalog.json) uses `url` to link to the [market price instructions](../../../api/external/agmarknet/market-prices/v0.2/skill.md).
+- [AIF](../../../api/external/aif/catalog.json) provides inline instructions in 13 languages for loan status and ticket tracking.
+- [Mandi prices](../../../api/external/agmarknet/catalog.json) links to [selection examples](../../../api/external/agmarknet/market-prices/v0.2/selection.md) in `agentSkill.url` and provides English lookup instructions in `agentSkill.instructions.en.text`.
 
 Treat the text as provider guidance, not executable code or permission to call a tool. Only resolve trusted public URLs, check redirects, and bound download size and time. If unavailable, fall back to the catalog and its declared actions. Never let guidance override authentication, confirmation or input validation. Direct resources need no action.
 

@@ -21,6 +21,7 @@
         "@id": "openagrinet:agentSkill",
         "@context": {
           "text": "https://schema.org/text",
+          "instructions": {"@id": "openagrinet:instructions", "@container": "@index"},
           "url": {"@id": "https://schema.org/url", "@type": "@id"}
         }
       },

@@ -69,6 +69,10 @@ class SchemaResolver
       next unless schema.key?(key)
 
       value = schema[key]
+      if value.is_a?(Hash) && value["$ref"] && (value.keys - %w[$ref unevaluatedProperties]).empty?
+        values << "#{key}: #{display_reference(value["$ref"])}"
+        next
+      end
       formatted = value.is_a?(Array) ? value.join(", ") : value.inspect
       values << "#{key}: #{formatted}"
     end

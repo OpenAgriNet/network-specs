@@ -81,18 +81,33 @@ components:
                       pattern: "^openagrinet:"
       additionalProperties: true
     AgentSkill:
-      description: Provider guidance for one resource. Hosted Markdown supplements inline text when both are present.
+      description: Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.
       type: object
-      additionalProperties: false
-      anyOf:
-        - required: [text]
-        - required: [url]
+      allOf:
+        - $ref: "#/components/schemas/SkillContent"
+      unevaluatedProperties: false
+      required: [text]
+      properties:
+        instructions:
+          type: object
+          description: Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.
+          minProperties: 1
+          propertyNames:
+            pattern: '^(?:[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*|[xXiI](?:-[a-zA-Z0-9]{1,8})+)$'
+          additionalProperties:
+            $ref: "#/components/schemas/SkillContent"
+            unevaluatedProperties: false
+
+    SkillContent:
+      description: Markdown text, a public HTTPS URL, or both. Hosted content supplements the inline text.
+      type: object
+      minProperties: 1
       properties:
         text:
           type: string
           contentMediaType: text/markdown
           pattern: '\S'
-          description: Inline Markdown describing when and how to use this resource.
+          description: Inline Markdown for resource selection or language-specific instructions.
         url:
           type: string
           format: uri
