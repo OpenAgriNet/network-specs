@@ -853,6 +853,54 @@
     ],
     "fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -3047,6 +3095,54 @@
     ],
     "fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -3897,6 +3993,54 @@
     ],
     "pack_fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -4077,6 +4221,54 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "actions",
         "type": "array<object>",
@@ -7468,6 +7660,54 @@
     ],
     "pack_fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "scheme",
         "type": "object",
         "requirement": "Always",
@@ -7795,6 +8035,54 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "Grievance",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "scheme",
         "type": "object",
@@ -10139,6 +10427,54 @@
     ],
     "fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -12275,6 +12611,54 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "actions",
         "type": "array<object>",
@@ -14544,6 +14928,54 @@
     ],
     "fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "actions",
         "type": "array<object>",
         "requirement": "OnDemand",
@@ -16576,6 +17008,54 @@
     ],
     "pack_fields": [
       {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
         "path": "scheme",
         "type": "object",
         "requirement": "Always",
@@ -16795,6 +17275,54 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "SchemeApplication",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "scheme",
         "type": "object",
@@ -19579,6 +20107,54 @@
       }
     ],
     "fields": [
+      {
+        "path": "agentSkill",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Select the resource using inline text. An optional URL adds selection examples. Load instructions only after selection.",
+        "constraints": "minProperties: 1",
+        "reference": "schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill",
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.instructions",
+        "type": "object",
+        "requirement": "Optional",
+        "description": "Instructions keyed by BCP 47 language tag, including en for English when available. Each entry contains Markdown text, a public HTTPS url, or both.",
+        "constraints": "minProperties: 1 · additionalProperties: schema/AgricultureResource/v0.2/attributes.yaml#/components/schemas/SkillContent",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.text",
+        "type": "string",
+        "requirement": "When agentSkill is supplied",
+        "description": "Inline Markdown for resource selection or language-specific instructions.",
+        "constraints": "pattern: \"\\\\S\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
+      {
+        "path": "agentSkill.url",
+        "type": "string",
+        "requirement": "Optional",
+        "description": "Public HTTPS URL returning Markdown.",
+        "constraints": "format: \"uri\" · pattern: \"^https://[^\\\\s/?\\#@]+(?:[/?#][^\\\\s]*)?$\"",
+        "reference": null,
+        "origin": "AgricultureResource",
+        "example": null,
+        "enum": null,
+        "enum_details": null
+      },
       {
         "path": "actions",
         "type": "array<object>",

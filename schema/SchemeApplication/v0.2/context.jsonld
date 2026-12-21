@@ -3,6 +3,14 @@
     "@version": 1.1,
     "openagrinet": "https://openagrinet.github.io/network-specs/vocab#",
     "SchemeApplication": "openagrinet:SchemeApplication",
+    "agentSkill": {
+      "@id": "openagrinet:agentSkill",
+      "@context": {
+        "text": "https://schema.org/text",
+        "instructions": {"@id": "openagrinet:instructions", "@container": "@index"},
+        "url": {"@id": "https://schema.org/url", "@type": "@id"}
+      }
+    },
     "informationMode": "openagrinet:informationMode",
     "actions": {
       "@id": "openagrinet:publishedAction",

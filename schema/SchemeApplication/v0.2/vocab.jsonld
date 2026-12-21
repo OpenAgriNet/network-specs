@@ -11,6 +11,18 @@
       "rdfs:comment": "A farmer's application to a government scheme, read for where it stands: instalments paid, eKYC, and what is holding the money up."
     },
     {
+      "@id": "openagrinet:agentSkill",
+      "@type": "rdfs:Property",
+      "rdfs:label": "Agent skill",
+      "rdfs:comment": "Provider guidance for selecting a resource and optional instructions by language."
+    },
+    {
+      "@id": "openagrinet:instructions",
+      "@type": "rdfs:Property",
+      "rdfs:label": "Skill instructions",
+      "rdfs:comment": "How to use the selected resource, indexed by language tag."
+    },
+    {
       "@id": "openagrinet:informationMode",
       "@type": "rdfs:Property",
       "rdfs:label": "information mode",

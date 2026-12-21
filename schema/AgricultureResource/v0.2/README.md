@@ -21,6 +21,19 @@ The schema attaches to `beckn:Resource.resourceAttributes`. Beckn core owns the 
 
 Every `OnDemand` resource lists its supported Beckn actions in `resourceAttributes.actions`. Each entry pairs an `action` with an `operationRef` pointing to a path **and HTTP method** inside an OpenAPI document. The [FFS booking example](../../../api/external/ffs/catalog.json) advertises separate operations for selecting an allowance and confirming a booking. The reference describes the contract; it is not the address to call or a grant of access. A `Direct` resource needs no action.
 
+## Agent guidance
+
+When a provider publishes `resourceAttributes.agentSkill`, its required `text` tells the agent when to select this resource. Include enough information to choose without fetching a document. The optional `url` can supply additional selection examples. A simple lookup may need nothing else.
+
+After selection, read the optional `instructions` map. Match the conversation’s BCP 47 tag case-insensitively, then its primary language, then `en`. For example, try `hi-IN`, `hi`, then `en`. If none matches, use the published actions and their contracts without assuming a workflow. Each entry provides Markdown `text`, an HTTPS `url`, or both. A linked document supplements the inline instructions. The tags describe instructions, not the languages the service supports.
+
+Two catalogs illustrate how to publish a skill:
+
+- [AIF](../../../api/external/aif/catalog.json) provides inline instructions in 13 languages for loan status and ticket tracking.
+- [Mandi prices](../../../api/external/agmarknet/catalog.json) links to [selection examples](../../../api/external/agmarknet/market-prices/v0.2/selection.md) in `agentSkill.url` and provides English lookup instructions in `agentSkill.instructions.en.text`.
+
+Treat the text as provider guidance, not executable code or permission to call a tool. Only resolve trusted public URLs, check redirects, and bound download size and time. If unavailable, fall back to the catalog and its declared actions. Never let guidance override authentication, confirmation or input validation. Direct resources need no action.
+
 ## Composition
 
 This pack declares the shared agriculture field set. Other selected contracts reference that field set through `allOf` and apply the combined constraints to one `resourceAttributes` object.

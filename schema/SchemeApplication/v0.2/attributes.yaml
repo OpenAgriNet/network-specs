@@ -194,6 +194,9 @@ components:
       - informationMode
       - actions
       properties:
+        agentSkill:
+          $ref: "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgentSkill"
+          x-jsonld-id: "openagrinet:agentSkill"
         scheme:
           type: object
           required:

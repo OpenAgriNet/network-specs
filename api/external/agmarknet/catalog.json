@@ -43,6 +43,15 @@
             "resourceAttributes": {
               "@context": "https://openagrinet.github.io/network-specs/schema/MandiPrice/v0.2/context.jsonld",
               "@type": "openagrinet:MandiPrice",
+              "agentSkill": {
+                "text": "Use for current or historical commodity prices in a selected mandi or district. For nearby market comparisons use nearby prices. Do not use for MSP or trading instructions.",
+                "url": "https://raw.githubusercontent.com/OpenAgriNet/network-specs/main/api/external/agmarknet/market-prices/v0.2/selection.md",
+                "instructions": {
+                  "en": {
+                    "text": "## Before the lookup\n\n1. Check the date first. Reuse an explicit date from the conversation. If the farmer asks “पुणे मंडी में कपास का भाव क्या है?” without a date, ask “आज का भाव, सबसे हाल का उपलब्ध भाव या किसी खास तारीख का?” Wait for the answer before looking up the place or crop.\n2. Accept relative dates and ranges without asking again. Resolve relative dates against the local calendar. Ask for a correction if a date is invalid or in the future. For more than 30 days, ask which window of up to 30 days to check.\n3. Reuse the crop and location from the conversation. If only the state is known, ask for a city or district. Confirm ambiguous locations before looking up prices. Resolve the commodity in the farmer’s language. If they name more than two crops, ask which one to check first.\n4. Use `select` for the chosen commodity, location and period. Keep both ends of a range. For a single day, use the same start and end date. For “latest”, report the most recent matching observation with its actual date.\n\n## Report the result\n\nAnswer in the farmer’s language. List each matching market separately, with two lines per entry. For example:\n\n1. **Example market, Example district**\n   - 18-09-2026 | Paddy\n   - Min ₹2,000 | Max ₹2,350 | Modal ₹2,200 per quintal\n\nInclude the variety when available. Use only the values and units returned. Cite **Source: Mandi Prices**.\n\n## If the requested price is missing\n\n- Check the market and date on each row. A district fallback can return other markets. If none match the requested mandi, explain the gap and offer another returned market or a different period. Wait for the farmer to choose before quoting an alternative price.\n- If no rows match the period, offer another date range. Never treat an empty result as a zero price.\n- If the lookup fails, say you could not retrieve the prices. Do not claim there were no trades or estimate a price."
+                  }
+                }
+              },
               "informationMode": "OnDemand",
               "subjectCategories": [
                 "Market"
