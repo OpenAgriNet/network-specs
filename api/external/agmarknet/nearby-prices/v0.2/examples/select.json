@@ -1,0 +1,69 @@
+{
+  "context": {
+    "domain": "agriculture",
+    "action": "select",
+    "version": "2.0.0",
+    "transactionId": "bade0000-0000-4000-8000-000000000021",
+    "messageId": "fade0000-0000-4000-8000-000000000022",
+    "timestamp": "2026-11-30T06:00:00Z",
+    "schemaContext": [
+      "https://openagrinet.github.io/network-specs/schema/MandiPrice/v0.2/context.jsonld#openagrinet:MandiPrice"
+    ],
+    "bapId": "consumer.example.invalid",
+    "bapUri": "https://consumer.example.invalid/beckn",
+    "bppId": "agmarknet.example.invalid",
+    "bppUri": "https://agmarknet.example.invalid/beckn",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "contract": {
+      "commitments": [
+        {
+          "id": "commitment-nearby-prices",
+          "status": {
+            "descriptor": {
+              "code": "ACTIVE"
+            }
+          },
+          "resources": [
+            {
+              "id": "res-agmarknet-nearby-prices",
+              "quantity": {
+                "count": 1
+              },
+              "resourceAttributes": {
+                "@context": "https://openagrinet.github.io/network-specs/schema/MandiPrice/v0.2/context.jsonld",
+                "@type": "openagrinet:MandiPrice",
+                "supportedCommodities": [
+                  {
+                    "code": "65",
+                    "name": "Tomato"
+                  }
+                ],
+                "coverageAreas": [
+                  {
+                    "type": "Point",
+                    "coordinates": [
+                      73.27,
+                      18.99
+                    ]
+                  }
+                ],
+                "validity": {
+                  "startsAt": "2026-11-30T00:00:00+05:30",
+                  "endsAt": "2026-11-30T23:59:59+05:30"
+                }
+              }
+            }
+          ],
+          "offer": {
+            "id": "offer-nearby-prices",
+            "resourceIds": [
+              "res-agmarknet-nearby-prices"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -326,6 +326,17 @@ for row, hit in zip(rows, exchange['nativeResponse']['hits']):
     assert attrs['informationMode'] == 'Direct' and 'actions' not in attrs
     assert attrs['content'][0]['inlineContent'] == hit['text']
 
+nearby_select = json.loads((external/'agmarknet/nearby-prices/v0.2/examples/select.json').read_text())
+nearby_attrs = nearby_select['message']['contract']['commitments'][0]['resources'][0]['resourceAttributes']
+mandi_pack = origin+'schema/MandiPrice/v0.2/attributes.yaml#/components/schemas/'
+mandi_call = yaml.safe_load((ROOT/'schema/MandiPrice/v0.2/attributes.yaml').read_text())[
+    'components']['schemas']['MandiPrice']['x-oan-schema-by-action']['select']
+assert 'market' not in nearby_attrs
+assert not Draft202012Validator({'$ref': mandi_pack+'MandiPrice'}, registry=catalog_registry).is_valid(nearby_attrs)
+validate_uri(mandi_pack+mandi_call, nearby_attrs)
+assert not Draft202012Validator({'$ref': mandi_pack+mandi_call}, registry=catalog_registry).is_valid(
+    {k: v for k, v in nearby_attrs.items() if k != '@type'})
+
 example_dir = ROOT/'schema'
 assert not list(example_dir.glob('*/v*/examples/*/*/index.html'))
 for fixture in example_dir.glob('*/v0.2/examples/*.json'):
