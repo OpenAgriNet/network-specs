@@ -346,6 +346,27 @@ validate_uri(knowledge_pack+knowledge_calls['select'], topics_only)
 for row in rows:
     validate_uri(knowledge_pack+knowledge_calls['on_select'], row['resourceAttributes'])
 
+pmfby_examples = external/'pmfby/insurance/v0.2/examples'
+scheme_pack = origin+'schema/SchemeApplication/v0.2/attributes.yaml#/components/schemas/'
+scheme_calls = yaml.safe_load((ROOT/'schema/SchemeApplication/v0.2/attributes.yaml').read_text())[
+    'components']['schemas']['SchemeApplication']['x-oan-schema-by-action']
+for name in ('confirm-with-farmer-id', 'confirm-missing-farmer-id'):
+    example = json.loads((pmfby_examples/f'{name}.json').read_text())
+    asked = example['confirm']['message']['contract']['commitments'][0]['commitmentAttributes']
+    validate_uri(scheme_pack+scheme_calls['confirm'], asked)
+    assert example['verifyMobile']['request'] == {'mobile': asked['mobile'], 'otp': int(asked['otp'])}
+    assert example['verifyMobile']['response'] == {'status': True, 'data': {'verified': True}}
+    assert example['farmerMobileExists']['request'].startswith('GET /api/v1/services/services/farmerMobileExists?mobile=')
+    answer = example['answer']
+    lookup = example['farmerMobileExists']['response']
+    if name == 'confirm-with-farmer-id':
+        assert answer['context']['action'] == 'on_confirm'
+        given = answer['message']['contract']['commitments'][0]['commitmentAttributes']
+        validate_uri(scheme_pack+scheme_calls['on_confirm'], given)
+        assert given['farmerId'] == lookup['data']['result']['farmerID']
+    else:
+        assert lookup is None and set(answer) == {'_error'} and answer['_error']['status'] == 502
+
 example_dir = ROOT/'schema'
 assert not list(example_dir.glob('*/v*/examples/*/*/index.html'))
 for fixture in example_dir.glob('*/v0.2/examples/*.json'):

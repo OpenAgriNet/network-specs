@@ -12,6 +12,16 @@
 #
 # Never retried: the OTP is single-use, so a retry spends it and the farmer's
 # own answer is then refused.
+#
+# THE FARMER ID LOOKUP. verifyMobile answers only {"verified": true}. After a
+# verified OTP the adapter makes a second read on PMFBY's own host:
+#   GET /api/v1/services/services/farmerMobileExists?mobile=<mobile>&authToken=<token>
+# and adds the answer to the response as _farmer. This file reads the id at
+# _farmer.data.result.farmerID. The token is a fixed credential the adapter
+# takes from its environment; it is never written here. The read is skipped
+# when the OTP was refused. When it fails, times out or finds no farmer, _farmer
+# is absent and the answer is the 502 "returned no farmer id" refusal below.
+# See examples/confirm-with-farmer-id.json and confirm-missing-farmer-id.json.
 
 required:
   - check: |
@@ -74,8 +84,8 @@ response: |
     $isCallerFault := $exists($pmfbyMessage) and $contains($lowercase($pmfbyMessage), $KNOWN_REFUSALS);
     /* Production verifyMobile answers only {"verified": true} with no farmerID.
        The farmerID comes from the farmerMobileExists follow-up the adapter runs
-       after a verified OTP, injected here under _farmer. See migration-plan
-       item 7. Falls back to response.data.farmerID so a deployment where
+       after a verified OTP, injected here under _farmer. See the lookup note
+       at the top. Falls back to response.data.farmerID so a deployment where
        verifyMobile does carry the id (or the follow-up is not wired) still
        works. It arrives as a digit string on one deployment and a number on
        another, so it is read as either and carried as a string. */

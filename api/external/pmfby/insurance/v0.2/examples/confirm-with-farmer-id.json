@@ -1,0 +1,137 @@
+{
+  "confirm": {
+    "context": {
+      "domain": "agriculture",
+      "action": "confirm",
+      "version": "2.0.0",
+      "transactionId": "bade0000-0000-4000-8000-000000000031",
+      "messageId": "fade0000-0000-4000-8000-000000000032",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "schemaContext": [
+        "https://openagrinet.github.io/network-specs/schema/SchemeApplication/v0.2/context.jsonld#openagrinet:SchemeApplication"
+      ],
+      "bapId": "consumer.example.invalid",
+      "bapUri": "https://consumer.example.invalid/beckn",
+      "bppId": "pmfby.example.invalid",
+      "bppUri": "https://pmfby.example.invalid/beckn",
+      "ttl": "PT30S"
+    },
+    "message": {
+      "contract": {
+        "id": "contract-pmfby-example",
+        "commitments": [
+          {
+            "id": "commitment-pmfby-confirm",
+            "status": {
+              "descriptor": {
+                "code": "ACTIVE"
+              }
+            },
+            "resources": [
+              {
+                "id": "res-pmfby-insurance",
+                "quantity": {
+                  "count": 1
+                }
+              }
+            ],
+            "offer": {
+              "id": "offer-pmfby-insurance",
+              "resourceIds": [
+                "res-pmfby-insurance"
+              ]
+            },
+            "commitmentAttributes": {
+              "@context": "https://openagrinet.github.io/network-specs/schema/SchemeApplication/v0.2/context.jsonld",
+              "@type": "openagrinet:SchemeApplication",
+              "mobile": "9000000000",
+              "otp": "123456"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "verifyMobile": {
+    "request": {
+      "mobile": "9000000000",
+      "otp": 123456
+    },
+    "response": {
+      "status": true,
+      "data": {
+        "verified": true
+      }
+    }
+  },
+  "farmerMobileExists": {
+    "request": "GET /api/v1/services/services/farmerMobileExists?mobile=9000000000&authToken=<PMFBY_AUTH_TOKEN>",
+    "response": {
+      "data": {
+        "result": {
+          "farmerID": "00000000-0000-4000-8000-0000000000f1"
+        }
+      }
+    }
+  },
+  "answer": {
+    "context": {
+      "domain": "agriculture",
+      "action": "on_confirm",
+      "version": "2.0.0",
+      "transactionId": "bade0000-0000-4000-8000-000000000031",
+      "messageId": "fade0000-0000-4000-8000-000000000032",
+      "timestamp": "2026-12-02T10:00:01Z",
+      "schemaContext": [
+        "https://openagrinet.github.io/network-specs/schema/SchemeApplication/v0.2/context.jsonld#openagrinet:SchemeApplication"
+      ],
+      "bapId": "consumer.example.invalid",
+      "bapUri": "https://consumer.example.invalid/beckn",
+      "bppId": "pmfby.example.invalid",
+      "bppUri": "https://pmfby.example.invalid/beckn",
+      "ttl": "PT30S"
+    },
+    "message": {
+      "contract": {
+        "id": "contract-pmfby-example",
+        "commitments": [
+          {
+            "id": "commitment-pmfby-confirm",
+            "status": {
+              "descriptor": {
+                "code": "ACTIVE"
+              }
+            },
+            "resources": [
+              {
+                "id": "res-pmfby-insurance",
+                "quantity": {
+                  "count": 1
+                }
+              }
+            ],
+            "offer": {
+              "id": "offer-pmfby-insurance",
+              "resourceIds": [
+                "res-pmfby-insurance"
+              ]
+            },
+            "commitmentAttributes": {
+              "@context": "https://openagrinet.github.io/network-specs/schema/SchemeApplication/v0.2/context.jsonld",
+              "@type": "openagrinet:SchemeApplication",
+              "informationMode": "OnDemand",
+              "scheme": {
+                "code": "PMFBY",
+                "name": "Pradhan Mantri Fasal Bima Yojana"
+              },
+              "applicant": {
+                "mobile": "9000000000"
+              },
+              "farmerId": "00000000-0000-4000-8000-0000000000f1"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
