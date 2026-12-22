@@ -12934,6 +12934,10 @@
     "has_directional_fields": false,
     "generic_catalog": false,
     "summary": "Attributes for mandi prices that may be obtained on demand or supplied directly.",
+    "schemas_by_action": {
+      "select": "MandiPriceSelectPayload",
+      "on_select": "MandiPriceSelectPayload"
+    },
     "versions": [
       {
         "label": "v0.2",
