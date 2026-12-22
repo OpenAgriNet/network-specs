@@ -145,7 +145,8 @@ for spec_file in (ROOT/'api').rglob('openapi.yaml'):
 operation_ids = set()
 
 # Check all native contracts, not only the first three providers. Query/path
-# parameters are the request contract of a GET; never add a fictitious body.
+# parameters are the request contract of a GET, except for the AIF reads below.
+get_body_operations = {'AifLoan', 'AifTickets'}
 def resolve(doc, reference):
     target = doc
     assert reference.startswith('#/')
@@ -190,7 +191,14 @@ for file in sorted(external.glob('*/*/v0.2/openapi.yaml')):
                         Draft202012Validator(op[key]).validate(value)
                         checks += 1
             if method == 'post':
-                assert 'requestBody' in op, ptr
+                assert 'content' in op.get('requestBody', {}), ptr
+            if method == 'get':
+                assert ('requestBody' in op) == (op['operationId'] in get_body_operations), ptr
+                if 'requestBody' in op:
+                    body = resolve(doc, op['requestBody']['content']['application/json']['schema']['$ref'])['properties']
+                    names = {(resolve(doc, q['$ref']) if '$ref' in q else q)['name']
+                             for q in item.get('parameters', []) + op.get('parameters', [])}
+                    assert not names & set(body) and all('x-oan-from' in field for field in body.values()), ptr
             for mime, media in op.get('requestBody', {}).get('content', {}).items():
                 checks += validate_examples(media, registry, file.as_uri(), 'request',
                                             ptr+'/requestBody/content/'+mime.replace('/','~1')+'/schema')
