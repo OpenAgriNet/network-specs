@@ -19,8 +19,9 @@
 # and adds the answer to the response as _farmer. This file reads the id at
 # _farmer.data.result.farmerID. The token is a fixed credential the adapter
 # takes from its environment; it is never written here. The read is skipped
-# when the OTP was refused. When it fails, times out or finds no farmer, _farmer
-# is absent and the answer is the 502 "returned no farmer id" refusal below.
+# when the OTP was refused. When the call fails or times out, _farmer is absent.
+# An answer that holds no farmerID leaves _farmer present without the id. Both
+# end in the 502 "returned no farmer id" refusal below.
 # See examples/confirm-with-farmer-id.json and confirm-missing-farmer-id.json.
 
 required:

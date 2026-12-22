@@ -103,10 +103,11 @@ components:
               type: array
               x-oan-from: crop.ids
               description: >
-                Provider crop IDs, not crop names. Take each one from
-                descriptor.code of an entry in the gfr-advice resource's
-                agricultureSubjects in the catalog; descriptor.name is the
-                crop's name. The catalog's IDs are placeholders.
+                Provider crop IDs, not crop names. The provider's per-state
+                crop registry issues them; this repository does not describe
+                that call yet. The catalog's agricultureSubjects shows the
+                shape, the ID in descriptor.code and the name in
+                descriptor.name, and its IDs are placeholders.
               items:
                 type: string
             naturalFarming:
