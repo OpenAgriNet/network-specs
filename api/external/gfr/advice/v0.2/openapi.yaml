@@ -57,7 +57,7 @@ paths:
                       k: 1
                       OC: 1
                     crops:
-                    - example
+                    - example-crop-wheat
                     naturalFarming: false
 components:
   schemas:
@@ -102,6 +102,11 @@ components:
             crops:
               type: array
               x-oan-from: crop.ids
+              description: >
+                Provider crop IDs, not crop names. Take each one from
+                descriptor.code of an entry in the gfr-advice resource's
+                agricultureSubjects in the catalog; descriptor.name is the
+                crop's name. The catalog's IDs are placeholders.
               items:
                 type: string
             naturalFarming:
