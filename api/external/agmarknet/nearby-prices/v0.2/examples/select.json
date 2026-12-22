@@ -34,12 +34,27 @@
               "resourceAttributes": {
                 "@context": "https://openagrinet.github.io/network-specs/schema/MandiPrice/v0.2/context.jsonld",
                 "@type": "openagrinet:MandiPrice",
+                "informationMode": "OnDemand",
+                "subjectCategories": [
+                  "Market"
+                ],
                 "supportedCommodities": [
                   {
                     "code": "65",
                     "name": "Tomato"
                   }
                 ],
+                "supportedPriceFields": [
+                  "Minimum",
+                  "Maximum",
+                  "Modal"
+                ],
+                "market": {
+                  "district": "Kurnool",
+                  "marketCode": "828",
+                  "marketName": "Adoni APMC",
+                  "state": "AP"
+                },
                 "coverageAreas": [
                   {
                     "type": "Point",
@@ -52,7 +67,13 @@
                 "validity": {
                   "startsAt": "2026-11-30T00:00:00+05:30",
                   "endsAt": "2026-11-30T23:59:59+05:30"
-                }
+                },
+                "actions": [
+                  {
+                    "action": "select",
+                    "operationRef": "https://openagrinet.github.io/network-specs/api/external/agmarknet/nearby-prices/v0.2/openapi.yaml#/paths/~1v1~1fetch-agmarknet-vistaar-location/get"
+                  }
+                ]
               }
             }
           ],

@@ -303,7 +303,7 @@ for pack_file in sorted((ROOT/'schema').glob('*/v0.2/attributes.yaml')):
     catalog_registry = catalog_registry.with_resource(
         origin+pack_file.relative_to(ROOT).as_posix(),
         Resource.from_contents(yaml.safe_load(pack_file.read_text()), default_specification=DRAFT202012))
-for dependency, version, host in [('Descriptor','2.1','schema.beckn.io'), ('Document','2.0','schema.nfh.global')]:
+for dependency, version, host in [('Descriptor','2.1','schema.beckn.io'), ('Document','2.0','schema.nfh.global'), ('GeoJSONGeometry','2.0','schema.beckn.io')]:
     fixture = ROOT/'scripts/fixtures/beckn'/f'{dependency}-v{version}.yaml'
     catalog_registry = catalog_registry.with_resource(
         f'https://{host}/{dependency}/v{version}/attributes.yaml',
@@ -337,13 +337,8 @@ for row, hit in zip(rows, exchange['nativeResponse']['hits']):
 nearby_select = json.loads((external/'agmarknet/nearby-prices/v0.2/examples/select.json').read_text())
 nearby_attrs = nearby_select['message']['contract']['commitments'][0]['resources'][0]['resourceAttributes']
 mandi_pack = origin+'schema/MandiPrice/v0.2/attributes.yaml#/components/schemas/'
-mandi_call = yaml.safe_load((ROOT/'schema/MandiPrice/v0.2/attributes.yaml').read_text())[
-    'components']['schemas']['MandiPrice']['x-oan-schema-by-action']['select']
-assert 'market' not in nearby_attrs
-assert not Draft202012Validator({'$ref': mandi_pack+'MandiPrice'}, registry=catalog_registry).is_valid(nearby_attrs)
-validate_uri(mandi_pack+mandi_call, nearby_attrs)
-assert not Draft202012Validator({'$ref': mandi_pack+mandi_call}, registry=catalog_registry).is_valid(
-    {k: v for k, v in nearby_attrs.items() if k != '@type'})
+assert nearby_attrs['market']['marketName']
+validate_uri(mandi_pack+'MandiPrice', nearby_attrs)
 
 knowledge_pack = origin+'schema/KnowledgeResource/v0.2/attributes.yaml#/components/schemas/'
 knowledge_calls = yaml.safe_load((ROOT/'schema/KnowledgeResource/v0.2/attributes.yaml').read_text())[
