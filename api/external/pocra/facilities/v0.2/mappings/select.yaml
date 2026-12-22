@@ -19,7 +19,7 @@
 # on resourceAttributes: the requested type in supportedFacilityTypes, the point
 # to search around in location.geo. Every other capability on this network reads
 # its query the same way -- MandiPrice off market and supportedCommodities,
-# WeatherObservation off location, KnowledgeAdvisory off topics and languages --
+# WeatherObservation off location, KnowledgeResource off topics and languages --
 # so a consumer that has written one select can write this one.
 #
 # location is CompleteLocation, so the geometry sits under a geo wrapper.

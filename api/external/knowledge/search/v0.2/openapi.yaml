@@ -62,6 +62,9 @@ components:
           minLength: 1
         index_name:
           type: string
+        provider_id:
+          type: string
+          description: Limits the search to one provider's documents. Sent only when the offer names a provider.
     RunSearchResponse200:
       type: object
       required:

@@ -121,7 +121,7 @@ response: |
        this adapter overriding the provider's relevance judgement. The guide
        argues for one (unrelated documents can land within 0.005 of the top
        hit) -- that is one $filter to reinstate if a deployment wants it. */
-    $usable := $filter(response.hits, function($h) { $h.is_reference != true });
+    $usable := $filter(response.hits, function($h) { $not($h.is_reference = true) });
 
     /* The query the engine reports having run. Sole fallback for topics, which
        Direct mode requires: category_tags is "" throughout this corpus. */
@@ -267,9 +267,8 @@ response: |
                      say. Both fail the pack; only one is honest, and the
                      absence is what makes the gap visible.
 
-                     agricultureSubjects stays absent although scheme_code and
-                     scheme_name are real data: AgricultureSubjectReference
-                     requires a subjectId taxonomy URI nothing here supplies.
+                     agricultureSubjects is not derived from scheme_code or
+                     scheme_name, though a descriptor alone would be valid.
                      coverageAreas has no counterpart at all, and deriving it
                      from a scheme's name ("Telangana" -> IN-TG) is guesswork. */
                   $exists($topics) ? { "topics": [ $topics ] } : {}
