@@ -10771,8 +10771,8 @@
     "generic_catalog": false,
     "summary": "Attributes for agricultural knowledge that may be obtained on demand or supplied directly.",
     "schemas_by_action": {
-      "select": "KnowledgeResourceCall",
-      "on_select": "KnowledgeResourceCall"
+      "select": "KnowledgeResourceSelectPayload",
+      "on_select": "KnowledgeResourceSelectPayload"
     },
     "versions": [
       {

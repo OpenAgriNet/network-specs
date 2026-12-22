@@ -16,10 +16,10 @@ components:
         "@context": "https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld"
         "@type": openagrinet:KnowledgeResource
       # A select carries topics and no informationMode, which the schema below
-      # needs, so select and its callback are checked against KnowledgeResourceCall.
+      # needs, so select and its callback are checked against KnowledgeResourceSelectPayload.
       x-oan-schema-by-action:
-        select: KnowledgeResourceCall
-        on_select: KnowledgeResourceCall
+        select: KnowledgeResourceSelectPayload
+        on_select: KnowledgeResourceSelectPayload
       allOf:
         - $ref: "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgricultureResourceFields"
         - type: object
@@ -215,12 +215,11 @@ components:
           then:
             required: [topics, languages, knowledgeType, version, lifecycleStatus, content, provenance]
 
-    KnowledgeResourceCall:
+    KnowledgeResourceSelectPayload:
       description: >
-        A request or response payload for one of this capability's actions. The
-        Provider API contract that the catalog's actions[].operationRef names
-        says what each call must carry, so this checks only that the payload
-        claims this pack and this type.
+        A select request or its on_select answer. The Provider API contract that
+        the catalog's actions[].operationRef names says what the call must carry,
+        so this checks only that the payload claims this pack and this type.
       type: object
       required: ["@context", "@type"]
       properties:

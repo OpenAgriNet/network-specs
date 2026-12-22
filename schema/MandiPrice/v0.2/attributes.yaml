@@ -208,10 +208,9 @@ components:
 
     MandiPriceSelectPayload:
       description: >
-        A request or response payload for one of this capability's actions. The
-        Provider API contract that the catalog's actions[].operationRef names
-        says what each call must carry, so this checks only that the payload
-        claims this pack and this type.
+        A select request or its on_select answer. The Provider API contract that
+        the catalog's actions[].operationRef names says what the call must carry,
+        so this checks only that the payload claims this pack and this type.
       type: object
       required: ["@context", "@type"]
       properties:
