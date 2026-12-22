@@ -45,6 +45,7 @@
                 "count": 1
               },
               "descriptor": {
+                "code": "KNOWLEDGE",
                 "name": "Seed storage guide"
               },
               "resourceAttributes": {
@@ -55,27 +56,24 @@
                   "Crop"
                 ],
                 "topics": [
-                  "Seed storage"
+                  "wheat seed storage"
                 ],
                 "languages": [
                   "en"
                 ],
-                "knowledgeType": "Reference",
-                "version": "1.0.0",
-                "lifecycleStatus": "Published",
-                "provenance": {
-                  "source": {
-                    "sourceId": "seed-guide"
-                  },
-                  "publishedAt": "2026-08-01T09:00:00Z"
-                },
                 "content": [
                   {
                     "inlineContent": "Label the container with the variety and harvest date.",
-                    "mediaType": "text/plain",
-                    "language": "en"
+                    "language": "en",
+                    "mediaType": "text/markdown"
                   }
-                ]
+                ],
+                "provenance": {
+                  "source": {
+                    "sourceId": "seed-guide",
+                    "sourceName": "Seed storage guide"
+                  }
+                }
               }
             },
             {
@@ -84,6 +82,7 @@
                 "count": 1
               },
               "descriptor": {
+                "code": "KNOWLEDGE",
                 "name": "Seed storage guide"
               },
               "resourceAttributes": {
@@ -94,27 +93,24 @@
                   "Crop"
                 ],
                 "topics": [
-                  "Seed storage"
+                  "wheat seed storage"
                 ],
                 "languages": [
                   "en"
                 ],
-                "knowledgeType": "Reference",
-                "version": "1.0.0",
-                "lifecycleStatus": "Published",
-                "provenance": {
-                  "source": {
-                    "sourceId": "seed-guide"
-                  },
-                  "publishedAt": "2026-08-01T09:00:00Z"
-                },
                 "content": [
                   {
                     "inlineContent": "Check stored seed periodically for moisture.",
-                    "mediaType": "text/plain",
-                    "language": "en"
+                    "language": "en",
+                    "mediaType": "text/markdown"
                   }
-                ]
+                ],
+                "provenance": {
+                  "source": {
+                    "sourceId": "seed-guide",
+                    "sourceName": "Seed storage guide"
+                  }
+                }
               }
             }
           ]

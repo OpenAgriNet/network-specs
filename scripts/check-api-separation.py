@@ -311,7 +311,8 @@ assert 'textSearch' not in discover_request['message']['intent']
 assert search_request['context']['action'] == 'select'
 requested = search_request['message']['contract']['commitments'][0]['resources'][0]['resourceAttributes']
 validate_uri(origin+'schema/KnowledgeResource/v0.2/attributes.yaml#/components/schemas/KnowledgeResource', requested)
-assert exchange['nativeRequest'] == {'query': ' '.join(requested['topics'])}
+provider = search_request['message']['contract']['commitments'][0]['offer']['provider']['id']
+assert exchange['nativeRequest'] == {'query': ' '.join(requested['topics']), 'provider_id': provider}
 assert callback['context']['action'] == 'on_select'
 for key in ('transactionId', 'messageId'):
     assert callback['context'][key] == search_request['context'][key]
@@ -322,7 +323,6 @@ assert answer['offer']['resourceIds'] == [row['id'] for row in rows]
 for row, hit in zip(rows, exchange['nativeResponse']['hits']):
     attrs = row['resourceAttributes']
     assert row['id'] == hit['_id']
-    validate_uri(origin+'schema/KnowledgeResource/v0.2/attributes.yaml#/components/schemas/KnowledgeResource', attrs)
     assert attrs['informationMode'] == 'Direct' and 'actions' not in attrs
     assert attrs['content'][0]['inlineContent'] == hit['text']
 
@@ -336,6 +336,15 @@ assert not Draft202012Validator({'$ref': mandi_pack+'MandiPrice'}, registry=cata
 validate_uri(mandi_pack+mandi_call, nearby_attrs)
 assert not Draft202012Validator({'$ref': mandi_pack+mandi_call}, registry=catalog_registry).is_valid(
     {k: v for k, v in nearby_attrs.items() if k != '@type'})
+
+knowledge_pack = origin+'schema/KnowledgeResource/v0.2/attributes.yaml#/components/schemas/'
+knowledge_calls = yaml.safe_load((ROOT/'schema/KnowledgeResource/v0.2/attributes.yaml').read_text())[
+    'components']['schemas']['KnowledgeResource']['x-oan-schema-by-action']
+topics_only = {key: requested[key] for key in ('@context', '@type', 'topics')}
+assert not Draft202012Validator({'$ref': knowledge_pack+'KnowledgeResource'}, registry=catalog_registry).is_valid(topics_only)
+validate_uri(knowledge_pack+knowledge_calls['select'], topics_only)
+for row in rows:
+    validate_uri(knowledge_pack+knowledge_calls['on_select'], row['resourceAttributes'])
 
 example_dir = ROOT/'schema'
 assert not list(example_dir.glob('*/v*/examples/*/*/index.html'))
