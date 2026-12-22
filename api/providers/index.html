@@ -247,20 +247,102 @@ permalink: /api/providers/index.html
   },
   &quot;message&quot;: {
     &quot;intent&quot;: {
-      &quot;textSearch&quot;: &quot;How do I store wheat seed?&quot;,
       &quot;filters&quot;: {
         &quot;type&quot;: &quot;jsonpath&quot;,
         &quot;expression&quot;: &quot;$.catalogs[*].resources[*] ? (@.resourceAttributes.\&quot;@type\&quot; == \&quot;openagrinet:KnowledgeResource\&quot; &amp;&amp; @.resourceAttributes.subjectCategories[*] == \&quot;Crop\&quot;)&quot;
       }
     }
   }
+}</code></pre></details><details><summary>select: search request</summary><pre><code>{
+  &quot;context&quot;: {
+    &quot;domain&quot;: &quot;agriculture&quot;,
+    &quot;action&quot;: &quot;select&quot;,
+    &quot;version&quot;: &quot;2.0.0&quot;,
+    &quot;transactionId&quot;: &quot;bade0000-0000-4000-8000-000000000015&quot;,
+    &quot;messageId&quot;: &quot;fade0000-0000-4000-8000-000000000017&quot;,
+    &quot;timestamp&quot;: &quot;2026-11-19T01:00:02Z&quot;,
+    &quot;schemaContext&quot;: [
+      &quot;https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld#openagrinet:KnowledgeResource&quot;
+    ],
+    &quot;bapId&quot;: &quot;consumer.example.invalid&quot;,
+    &quot;bapUri&quot;: &quot;https://consumer.example.invalid/beckn&quot;,
+    &quot;bppId&quot;: &quot;knowledge.example.invalid&quot;,
+    &quot;bppUri&quot;: &quot;https://knowledge.example.invalid/beckn&quot;,
+    &quot;ttl&quot;: &quot;PT30S&quot;
+  },
+  &quot;message&quot;: {
+    &quot;contract&quot;: {
+      &quot;commitments&quot;: [
+        {
+          &quot;id&quot;: &quot;commitment-knowledge-search&quot;,
+          &quot;status&quot;: {
+            &quot;descriptor&quot;: {
+              &quot;code&quot;: &quot;ACTIVE&quot;
+            }
+          },
+          &quot;resources&quot;: [
+            {
+              &quot;id&quot;: &quot;res-knowledge-search&quot;,
+              &quot;quantity&quot;: {
+                &quot;count&quot;: 1
+              },
+              &quot;descriptor&quot;: {
+                &quot;code&quot;: &quot;knowledge-search&quot;,
+                &quot;name&quot;: &quot;Agricultural knowledge search&quot;,
+                &quot;shortDesc&quot;: &quot;Search authorized knowledge sources through select.&quot;,
+                &quot;docs&quot;: [
+                  {
+                    &quot;label&quot;: &quot;Provider HTTP contract&quot;,
+                    &quot;url&quot;: &quot;https://openagrinet.github.io/network-specs/api/external/knowledge/search/v0.2/openapi.yaml&quot;,
+                    &quot;mimeType&quot;: &quot;application/vnd.oai.openapi&quot;
+                  }
+                ]
+              },
+              &quot;resourceAttributes&quot;: {
+                &quot;@context&quot;: &quot;https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld&quot;,
+                &quot;@type&quot;: &quot;openagrinet:KnowledgeResource&quot;,
+                &quot;informationMode&quot;: &quot;OnDemand&quot;,
+                &quot;subjectCategories&quot;: [
+                  &quot;Crop&quot;
+                ],
+                &quot;actions&quot;: [
+                  {
+                    &quot;action&quot;: &quot;select&quot;,
+                    &quot;operationRef&quot;: &quot;https://openagrinet.github.io/network-specs/api/external/knowledge/search/v0.2/openapi.yaml#/paths/~1search/post&quot;
+                  }
+                ],
+                &quot;topics&quot;: [
+                  &quot;wheat seed storage&quot;
+                ],
+                &quot;languages&quot;: [
+                  &quot;en&quot;
+                ],
+                &quot;supportedKnowledgeTypes&quot;: [
+                  &quot;Reference&quot;
+                ]
+              }
+            }
+          ],
+          &quot;offer&quot;: {
+            &quot;id&quot;: &quot;offer-knowledge-search&quot;,
+            &quot;provider&quot;: {
+              &quot;id&quot;: &quot;prov-knowledge&quot;
+            },
+            &quot;resourceIds&quot;: [
+              &quot;res-knowledge-search&quot;
+            ]
+          }
+        }
+      ]
+    }
+  }
 }</code></pre></details><details><summary>Provider search request and hits</summary><pre><code>{
   &quot;nativeRequest&quot;: {
-    &quot;query&quot;: &quot;How do I store wheat seed?&quot;
+    &quot;query&quot;: &quot;wheat seed storage&quot;
   },
   &quot;nativeResponse&quot;: {
     &quot;effective_config&quot;: {
-      &quot;query&quot;: &quot;How do I store wheat seed?&quot;
+      &quot;query&quot;: &quot;wheat seed storage&quot;
     },
     &quot;candidate_count&quot;: 2,
     &quot;final_count&quot;: 2,
@@ -278,110 +360,129 @@ permalink: /api/providers/index.html
     ],
     &quot;raw_hits&quot;: null
   }
-}</code></pre></details><details><summary>on_discover: ranked Direct resources</summary><pre><code>{
+}</code></pre></details><details><summary>on_select: ranked Direct resources</summary><pre><code>{
   &quot;context&quot;: {
-    &quot;action&quot;: &quot;on_discover&quot;,
-    &quot;version&quot;: &quot;2.0.0&quot;,
     &quot;domain&quot;: &quot;agriculture&quot;,
+    &quot;action&quot;: &quot;on_select&quot;,
+    &quot;version&quot;: &quot;2.0.0&quot;,
     &quot;transactionId&quot;: &quot;bade0000-0000-4000-8000-000000000015&quot;,
-    &quot;messageId&quot;: &quot;fade0000-0000-4000-8000-000000000016&quot;,
+    &quot;messageId&quot;: &quot;fade0000-0000-4000-8000-000000000017&quot;,
+    &quot;timestamp&quot;: &quot;2026-11-19T01:00:03Z&quot;,
+    &quot;schemaContext&quot;: [
+      &quot;https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld#openagrinet:KnowledgeResource&quot;
+    ],
     &quot;bapId&quot;: &quot;consumer.example.invalid&quot;,
     &quot;bapUri&quot;: &quot;https://consumer.example.invalid/beckn&quot;,
     &quot;bppId&quot;: &quot;knowledge.example.invalid&quot;,
     &quot;bppUri&quot;: &quot;https://knowledge.example.invalid/beckn&quot;,
-    &quot;timestamp&quot;: &quot;2026-11-19T01:00:01Z&quot;
+    &quot;ttl&quot;: &quot;PT30S&quot;
   },
   &quot;message&quot;: {
-    &quot;catalogs&quot;: [
-      {
-        &quot;id&quot;: &quot;cat-knowledge&quot;,
-        &quot;bppId&quot;: &quot;knowledge.example.invalid&quot;,
-        &quot;bppUri&quot;: &quot;https://knowledge.example.invalid/beckn&quot;,
-        &quot;descriptor&quot;: {
-          &quot;name&quot;: &quot;KNOWLEDGE example catalog&quot;
-        },
-        &quot;provider&quot;: {
-          &quot;id&quot;: &quot;prov-knowledge&quot;,
-          &quot;descriptor&quot;: {
-            &quot;name&quot;: &quot;KNOWLEDGE example provider&quot;
-          }
-        },
-        &quot;resources&quot;: [
-          {
-            &quot;id&quot;: &quot;cat-knowledge:guide-2&quot;,
+    &quot;contract&quot;: {
+      &quot;status&quot;: {
+        &quot;code&quot;: &quot;ACTIVE&quot;
+      },
+      &quot;commitments&quot;: [
+        {
+          &quot;status&quot;: {
             &quot;descriptor&quot;: {
-              &quot;name&quot;: &quot;Seed storage guide&quot;
-            },
-            &quot;resourceAttributes&quot;: {
-              &quot;@context&quot;: &quot;https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld&quot;,
-              &quot;@type&quot;: &quot;openagrinet:KnowledgeResource&quot;,
-              &quot;informationMode&quot;: &quot;Direct&quot;,
-              &quot;subjectCategories&quot;: [
-                &quot;Crop&quot;
-              ],
-              &quot;topics&quot;: [
-                &quot;Seed storage&quot;
-              ],
-              &quot;languages&quot;: [
-                &quot;en&quot;
-              ],
-              &quot;knowledgeType&quot;: &quot;Reference&quot;,
-              &quot;version&quot;: &quot;1.0.0&quot;,
-              &quot;lifecycleStatus&quot;: &quot;Published&quot;,
-              &quot;provenance&quot;: {
-                &quot;source&quot;: {
-                  &quot;sourceId&quot;: &quot;seed-guide&quot;
-                },
-                &quot;publishedAt&quot;: &quot;2026-08-01T09:00:00Z&quot;
-              },
-              &quot;content&quot;: [
-                {
-                  &quot;inlineContent&quot;: &quot;Label the container with the variety and harvest date.&quot;,
-                  &quot;mediaType&quot;: &quot;text/plain&quot;,
-                  &quot;language&quot;: &quot;en&quot;
-                }
-              ]
+              &quot;code&quot;: &quot;ACTIVE&quot;,
+              &quot;name&quot;: &quot;active&quot;
             }
           },
-          {
-            &quot;id&quot;: &quot;cat-knowledge:guide-1&quot;,
-            &quot;descriptor&quot;: {
-              &quot;name&quot;: &quot;Seed storage guide&quot;
+          &quot;offer&quot;: {
+            &quot;id&quot;: &quot;offer-knowledge-search&quot;,
+            &quot;provider&quot;: {
+              &quot;id&quot;: &quot;prov-knowledge&quot;
             },
-            &quot;resourceAttributes&quot;: {
-              &quot;@context&quot;: &quot;https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld&quot;,
-              &quot;@type&quot;: &quot;openagrinet:KnowledgeResource&quot;,
-              &quot;informationMode&quot;: &quot;Direct&quot;,
-              &quot;subjectCategories&quot;: [
-                &quot;Crop&quot;
-              ],
-              &quot;topics&quot;: [
-                &quot;Seed storage&quot;
-              ],
-              &quot;languages&quot;: [
-                &quot;en&quot;
-              ],
-              &quot;knowledgeType&quot;: &quot;Reference&quot;,
-              &quot;version&quot;: &quot;1.0.0&quot;,
-              &quot;lifecycleStatus&quot;: &quot;Published&quot;,
-              &quot;provenance&quot;: {
-                &quot;source&quot;: {
-                  &quot;sourceId&quot;: &quot;seed-guide&quot;
-                },
-                &quot;publishedAt&quot;: &quot;2026-08-01T09:00:00Z&quot;
+            &quot;resourceIds&quot;: [
+              &quot;guide-2&quot;,
+              &quot;guide-1&quot;
+            ]
+          },
+          &quot;resources&quot;: [
+            {
+              &quot;id&quot;: &quot;guide-2&quot;,
+              &quot;quantity&quot;: {
+                &quot;count&quot;: 1
               },
-              &quot;content&quot;: [
-                {
-                  &quot;inlineContent&quot;: &quot;Check stored seed periodically for moisture.&quot;,
-                  &quot;mediaType&quot;: &quot;text/plain&quot;,
-                  &quot;language&quot;: &quot;en&quot;
-                }
-              ]
+              &quot;descriptor&quot;: {
+                &quot;name&quot;: &quot;Seed storage guide&quot;
+              },
+              &quot;resourceAttributes&quot;: {
+                &quot;@context&quot;: &quot;https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld&quot;,
+                &quot;@type&quot;: &quot;openagrinet:KnowledgeResource&quot;,
+                &quot;informationMode&quot;: &quot;Direct&quot;,
+                &quot;subjectCategories&quot;: [
+                  &quot;Crop&quot;
+                ],
+                &quot;topics&quot;: [
+                  &quot;Seed storage&quot;
+                ],
+                &quot;languages&quot;: [
+                  &quot;en&quot;
+                ],
+                &quot;knowledgeType&quot;: &quot;Reference&quot;,
+                &quot;version&quot;: &quot;1.0.0&quot;,
+                &quot;lifecycleStatus&quot;: &quot;Published&quot;,
+                &quot;provenance&quot;: {
+                  &quot;source&quot;: {
+                    &quot;sourceId&quot;: &quot;seed-guide&quot;
+                  },
+                  &quot;publishedAt&quot;: &quot;2026-08-01T09:00:00Z&quot;
+                },
+                &quot;content&quot;: [
+                  {
+                    &quot;inlineContent&quot;: &quot;Label the container with the variety and harvest date.&quot;,
+                    &quot;mediaType&quot;: &quot;text/plain&quot;,
+                    &quot;language&quot;: &quot;en&quot;
+                  }
+                ]
+              }
+            },
+            {
+              &quot;id&quot;: &quot;guide-1&quot;,
+              &quot;quantity&quot;: {
+                &quot;count&quot;: 1
+              },
+              &quot;descriptor&quot;: {
+                &quot;name&quot;: &quot;Seed storage guide&quot;
+              },
+              &quot;resourceAttributes&quot;: {
+                &quot;@context&quot;: &quot;https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld&quot;,
+                &quot;@type&quot;: &quot;openagrinet:KnowledgeResource&quot;,
+                &quot;informationMode&quot;: &quot;Direct&quot;,
+                &quot;subjectCategories&quot;: [
+                  &quot;Crop&quot;
+                ],
+                &quot;topics&quot;: [
+                  &quot;Seed storage&quot;
+                ],
+                &quot;languages&quot;: [
+                  &quot;en&quot;
+                ],
+                &quot;knowledgeType&quot;: &quot;Reference&quot;,
+                &quot;version&quot;: &quot;1.0.0&quot;,
+                &quot;lifecycleStatus&quot;: &quot;Published&quot;,
+                &quot;provenance&quot;: {
+                  &quot;source&quot;: {
+                    &quot;sourceId&quot;: &quot;seed-guide&quot;
+                  },
+                  &quot;publishedAt&quot;: &quot;2026-08-01T09:00:00Z&quot;
+                },
+                &quot;content&quot;: [
+                  {
+                    &quot;inlineContent&quot;: &quot;Check stored seed periodically for moisture.&quot;,
+                    &quot;mediaType&quot;: &quot;text/plain&quot;,
+                    &quot;language&quot;: &quot;en&quot;
+                  }
+                ]
+              }
             }
-          }
-        ]
-      }
-    ]
+          ]
+        }
+      ]
+    }
   }
 }</code></pre></details>
 

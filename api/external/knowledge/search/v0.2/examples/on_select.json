@@ -1,0 +1,125 @@
+{
+  "context": {
+    "domain": "agriculture",
+    "action": "on_select",
+    "version": "2.0.0",
+    "transactionId": "bade0000-0000-4000-8000-000000000015",
+    "messageId": "fade0000-0000-4000-8000-000000000017",
+    "timestamp": "2026-11-19T01:00:03Z",
+    "schemaContext": [
+      "https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld#openagrinet:KnowledgeResource"
+    ],
+    "bapId": "consumer.example.invalid",
+    "bapUri": "https://consumer.example.invalid/beckn",
+    "bppId": "knowledge.example.invalid",
+    "bppUri": "https://knowledge.example.invalid/beckn",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "contract": {
+      "status": {
+        "code": "ACTIVE"
+      },
+      "commitments": [
+        {
+          "status": {
+            "descriptor": {
+              "code": "ACTIVE",
+              "name": "active"
+            }
+          },
+          "offer": {
+            "id": "offer-knowledge-search",
+            "provider": {
+              "id": "prov-knowledge"
+            },
+            "resourceIds": [
+              "guide-2",
+              "guide-1"
+            ]
+          },
+          "resources": [
+            {
+              "id": "guide-2",
+              "quantity": {
+                "count": 1
+              },
+              "descriptor": {
+                "name": "Seed storage guide"
+              },
+              "resourceAttributes": {
+                "@context": "https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld",
+                "@type": "openagrinet:KnowledgeResource",
+                "informationMode": "Direct",
+                "subjectCategories": [
+                  "Crop"
+                ],
+                "topics": [
+                  "Seed storage"
+                ],
+                "languages": [
+                  "en"
+                ],
+                "knowledgeType": "Reference",
+                "version": "1.0.0",
+                "lifecycleStatus": "Published",
+                "provenance": {
+                  "source": {
+                    "sourceId": "seed-guide"
+                  },
+                  "publishedAt": "2026-08-01T09:00:00Z"
+                },
+                "content": [
+                  {
+                    "inlineContent": "Label the container with the variety and harvest date.",
+                    "mediaType": "text/plain",
+                    "language": "en"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "guide-1",
+              "quantity": {
+                "count": 1
+              },
+              "descriptor": {
+                "name": "Seed storage guide"
+              },
+              "resourceAttributes": {
+                "@context": "https://openagrinet.github.io/network-specs/schema/KnowledgeResource/v0.2/context.jsonld",
+                "@type": "openagrinet:KnowledgeResource",
+                "informationMode": "Direct",
+                "subjectCategories": [
+                  "Crop"
+                ],
+                "topics": [
+                  "Seed storage"
+                ],
+                "languages": [
+                  "en"
+                ],
+                "knowledgeType": "Reference",
+                "version": "1.0.0",
+                "lifecycleStatus": "Published",
+                "provenance": {
+                  "source": {
+                    "sourceId": "seed-guide"
+                  },
+                  "publishedAt": "2026-08-01T09:00:00Z"
+                },
+                "content": [
+                  {
+                    "inlineContent": "Check stored seed periodically for moisture.",
+                    "mediaType": "text/plain",
+                    "language": "en"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -30,7 +30,7 @@ Provider-supplied means that the document uses a non-routable placeholder. An un
 
 ## Catalog capabilities
 
-Knowledge search uses `discover`, not a follow-up selection. An authorized discovery handler maps `message.intent.textSearch` to the provider’s `POST /search` query and returns ranked Direct resources via `on_discover`. The same intent can be routed to multiple eligible responders, each returning its own catalog with the original correlation IDs. The sample does not enable fanout, grant access to a corpus or change the base protocol.
+Knowledge search uses `select`. `discover` returns the `knowledge-search` catalog entry. A `select` that carries the search words in `resourceAttributes.topics` runs the search, and `on_select` returns the ranked passages. The adapter maps the topics to the provider's `POST /search` query.
 
 A publication links only the operations currently backed by a native contract. Other entries explain what is missing; they are not invocation instructions.
 
@@ -52,7 +52,7 @@ A publication links only the operations currently backed by a native contract. O
 | imd | imd-mausamgram | WeatherObservation | [Catalog](imd/catalog.json) |
 | kcc | kcc-loan | SchemeApplication | [Catalog](kcc/catalog.json) |
 | khc | khc-tickets | Grievance | [Source-traced requests](khc/tickets/v0.2/openapi-draft.yaml); adapter binding not yet deployed. |
-| knowledge | knowledge-search | KnowledgeResource | [Catalog](knowledge/catalog.json) · [discover](knowledge/search/v0.2/examples/discover.json) · [native search](knowledge/search/v0.2/examples/search-exchange.json) · [on_discover](knowledge/search/v0.2/examples/on_discover.json). |
+| knowledge | knowledge-search | KnowledgeResource | [Catalog](knowledge/catalog.json) · [discover](knowledge/search/v0.2/examples/discover.json) · [select](knowledge/search/v0.2/examples/select.json) · [native search](knowledge/search/v0.2/examples/search-exchange.json) · [on_select](knowledge/search/v0.2/examples/on_select.json). |
 | knowledge | knowledge-answers | AgricultureAdvisory | Passage search is documented; advisory output is unverified. |
 | knowledge | knowledge-documents | KnowledgeResource | Passage search does not establish whole-document or scheme-filter support. |
 | knowledge | knowledge-schemes | KnowledgeResource | Scheme aliases use catalog search; no native endpoint is confirmed. |

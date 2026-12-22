@@ -12,7 +12,7 @@ paths:
   /search:
     post:
       operationId: runSearch
-      x-oan-binding: {descriptorCode: knowledge-search, resourceType: "openagrinet:KnowledgeResource", action: discover}
+      x-oan-binding: {descriptorCode: knowledge-search, resourceType: "openagrinet:KnowledgeResource", action: select}
       x-oan-mapping: {href: ./mappings/select.yaml, status: existing}
       security:
       - bearerAuth: []

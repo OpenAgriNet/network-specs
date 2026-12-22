@@ -304,16 +304,23 @@ def validate_uri(uri, instance):
     Draft202012Validator({'$ref':uri}, registry=catalog_registry, format_checker=FormatChecker()).validate(instance)
 
 search_examples = external/'knowledge/search/v0.2/examples'
-search_request, exchange, callback = [json.loads((search_examples/f'{name}.json').read_text())
-                                       for name in ('discover', 'search-exchange', 'on_discover')]
-assert exchange['nativeRequest'] == {'query': search_request['message']['intent']['textSearch']}
-assert callback['context']['action'] == 'on_discover'
+discover_request, search_request, exchange, callback = [json.loads((search_examples/f'{name}.json').read_text())
+                                                        for name in ('discover', 'select', 'search-exchange', 'on_select')]
+assert 'textSearch' not in discover_request['message']['intent']
+assert search_request['context']['action'] == 'select'
+requested = search_request['message']['contract']['commitments'][0]['resources'][0]['resourceAttributes']
+validate_uri(origin+'schema/KnowledgeResource/v0.2/attributes.yaml#/components/schemas/KnowledgeResource', requested)
+assert exchange['nativeRequest'] == {'query': ' '.join(requested['topics'])}
+assert callback['context']['action'] == 'on_select'
 for key in ('transactionId', 'messageId'):
     assert callback['context'][key] == search_request['context'][key]
-rows = callback['message']['catalogs'][0]['resources']
+answer = callback['message']['contract']['commitments'][0]
+rows = answer['resources']
 assert len(rows) == len(exchange['nativeResponse']['hits']) > 0
+assert answer['offer']['resourceIds'] == [row['id'] for row in rows]
 for row, hit in zip(rows, exchange['nativeResponse']['hits']):
     attrs = row['resourceAttributes']
+    assert row['id'] == hit['_id']
     validate_uri(origin+'schema/KnowledgeResource/v0.2/attributes.yaml#/components/schemas/KnowledgeResource', attrs)
     assert attrs['informationMode'] == 'Direct' and 'actions' not in attrs
     assert attrs['content'][0]['inlineContent'] == hit['text']
@@ -357,10 +364,7 @@ for file in catalog_files:
             expr = query['message']['intent']['filters']['expression']
             assert query['context']['schemaContext'] == [attrs['@context']+'#'+attrs['@type']]
             assert '@.resourceAttributes."@type" == '+json.dumps(attrs['@type']) in expr
-            if code == 'knowledge-search':
-                assert query['message']['intent']['textSearch'].strip()
-            else:
-                assert 'textSearch' not in query['message']['intent']
+            assert 'textSearch' not in query['message']['intent']
             assert 'descriptor.code' not in expr
             if attrs.get('subjectCategories'):
                 assert '@.resourceAttributes.subjectCategories[*] == '+json.dumps(attrs['subjectCategories'][0]) in expr
