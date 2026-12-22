@@ -120,7 +120,8 @@ for mapping in inventory['mappings']:
                        for r in c['resources'] if r['descriptor']['code'] in mapping['descriptor_codes']
                        for a in r['resourceAttributes'].get('actions', []))
 nearby = yaml.safe_load((external/'agmarknet/nearby-prices/v0.2/mappings/select.yaml').read_text())
-assert nearby['status'] == 'incomplete' and nearby['deployable'] is False and nearby['missing']
+assert {'required', 'request', 'response'} <= set(nearby), 'nearby-prices select is promoted: it needs all three halves'
+assert not {'status', 'deployable', 'missing'} & set(nearby), 'nearby-prices select is still marked as a draft'
 for spec_file in (ROOT/'api').rglob('openapi.yaml'):
     spec = yaml.safe_load(spec_file.read_text())
     def check_ref(schema):
@@ -189,11 +190,11 @@ for file in sorted(external.glob('*/*/v0.2/openapi.yaml')):
                         Draft202012Validator(op[key]).validate(value)
                         checks += 1
             if method == 'post':
-                for mime, media in op['requestBody']['content'].items():
-                    checks += validate_examples(media, registry, file.as_uri(), 'request',
-                                                ptr+'/requestBody/content/'+mime.replace('/','~1')+'/schema')
-            else:
-                assert 'requestBody' not in op
+                assert 'requestBody' in op, ptr
+            for mime, media in op.get('requestBody', {}).get('content', {}).items():
+                checks += validate_examples(media, registry, file.as_uri(), 'request',
+                                            ptr+'/requestBody/content/'+mime.replace('/','~1')+'/schema')
+            if method == 'get':
                 for param in item.get('parameters', []) + op.get('parameters', []):
                     param = resolve(doc, param['$ref']) if '$ref' in param else param
                     assert param['in'] in ('path', 'query', 'header') and 'schema' in param
