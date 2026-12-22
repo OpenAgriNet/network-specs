@@ -1977,6 +1977,16 @@
     "has_directional_fields": false,
     "generic_catalog": false,
     "summary": "Agricultural guidance, including weather-informed advice, obtained on demand or supplied directly.",
+    "schemas_by_action": {
+      "init": "AgricultureAdvisoryCall",
+      "confirm": "AgricultureAdvisoryCall",
+      "select": "AgricultureAdvisoryCall",
+      "status": "AgricultureAdvisoryCall",
+      "on_init": "AgricultureAdvisoryCall",
+      "on_confirm": "AgricultureAdvisoryCall",
+      "on_select": "AgricultureAdvisoryCall",
+      "on_status": "AgricultureAdvisoryCall"
+    },
     "versions": [
       {
         "label": "v0.2",
@@ -3904,7 +3914,7 @@
         "constraints": "minItems: 1 · uniqueItems: true",
         "reference": null,
         "origin": "AgricultureResource",
-        "example": "[\n  {\n    \"action\": \"select\",\n    \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/gfr/crop-registry/v0.2/openapi.yaml#/paths/~1/post\"\n  }\n]",
+        "example": "[\n  {\n    \"action\": \"select\",\n    \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/gfr/soil-report/v0.2/openapi.yaml#/paths/~1/post\"\n  }\n]",
         "enum": null,
         "enum_details": null
       },
@@ -3928,7 +3938,7 @@
         "constraints": "format: \"uri\" · pattern: \"^https?://[^#]+/openapi\\\\.yaml#/paths/[^/]+/(get|post|put|patch|delete|head|options|trace)$\"",
         "reference": null,
         "origin": "AgricultureResource",
-        "example": "\"https://openagrinet.github.io/network-specs/api/external/gfr/crop-registry/v0.2/openapi.yaml#/paths/~1/post\"",
+        "example": "\"https://openagrinet.github.io/network-specs/api/external/gfr/soil-report/v0.2/openapi.yaml#/paths/~1/post\"",
         "enum": null,
         "enum_details": null
       },
@@ -4085,7 +4095,7 @@
         "constraints": "minItems: 1 · uniqueItems: true",
         "reference": null,
         "origin": "AgricultureResource",
-        "example": "[\n  {\n    \"action\": \"select\",\n    \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/gfr/crop-registry/v0.2/openapi.yaml#/paths/~1/post\"\n  }\n]",
+        "example": "[\n  {\n    \"action\": \"select\",\n    \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/gfr/soil-report/v0.2/openapi.yaml#/paths/~1/post\"\n  }\n]",
         "enum": null,
         "enum_details": null
       },
@@ -4109,7 +4119,7 @@
         "constraints": "format: \"uri\" · pattern: \"^https?://[^#]+/openapi\\\\.yaml#/paths/[^/]+/(get|post|put|patch|delete|head|options|trace)$\"",
         "reference": null,
         "origin": "AgricultureResource",
-        "example": "\"https://openagrinet.github.io/network-specs/api/external/gfr/crop-registry/v0.2/openapi.yaml#/paths/~1/post\"",
+        "example": "\"https://openagrinet.github.io/network-specs/api/external/gfr/soil-report/v0.2/openapi.yaml#/paths/~1/post\"",
         "enum": null,
         "enum_details": null
       },
@@ -4265,7 +4275,7 @@
         "name": "General Agriculture",
         "file": "examples/general-agriculture.json",
         "mode": "OnDemand",
-        "json": "{\n  \"@context\": \"https://openagrinet.github.io/network-specs/schema/AgricultureResource/v0.2/context.jsonld\",\n  \"@type\": \"openagrinet:AgricultureResource\",\n  \"informationMode\": \"OnDemand\",\n  \"subjectCategories\": [\n    \"Crop\"\n  ],\n  \"languages\": [\n    \"en\",\n    \"hi\"\n  ],\n  \"actions\": [\n    {\n      \"action\": \"select\",\n      \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/gfr/crop-registry/v0.2/openapi.yaml#/paths/~1/post\"\n    }\n  ]\n}"
+        "json": "{\n  \"@context\": \"https://openagrinet.github.io/network-specs/schema/AgricultureResource/v0.2/context.jsonld\",\n  \"@type\": \"openagrinet:AgricultureResource\",\n  \"informationMode\": \"OnDemand\",\n  \"subjectCategories\": [\n    \"Crop\"\n  ],\n  \"languages\": [\n    \"en\",\n    \"hi\"\n  ],\n  \"actions\": [\n    {\n      \"action\": \"select\",\n      \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/gfr/soil-report/v0.2/openapi.yaml#/paths/~1/post\"\n    }\n  ]\n}"
       },
       {
         "name": "Specific Crop",
@@ -4285,6 +4295,16 @@
     "has_directional_fields": false,
     "generic_catalog": false,
     "summary": "Shared agriculture attributes for information published on OpenAgriNet.",
+    "schemas_by_action": {
+      "init": "AgricultureResourceCall",
+      "confirm": "AgricultureResourceCall",
+      "select": "AgricultureResourceCall",
+      "status": "AgricultureResourceCall",
+      "on_init": "AgricultureResourceCall",
+      "on_confirm": "AgricultureResourceCall",
+      "on_select": "AgricultureResourceCall",
+      "on_status": "AgricultureResourceCall"
+    },
     "versions": [
       {
         "label": "v0.2",
@@ -7544,7 +7564,7 @@
       {
         "path": "grievanceOptions",
         "type": "object",
-        "requirement": "Always",
+        "requirement": "Optional",
         "description": "Provider-published complaint categories and optional sub-categories. Codes are data, not a fixed schema enumeration.",
         "constraints": "additionalProperties: false",
         "reference": null,
@@ -7556,7 +7576,7 @@
       {
         "path": "grievanceOptions.categories",
         "type": "array<object>",
-        "requirement": "Always",
+        "requirement": "When grievanceOptions is supplied",
         "description": "Available complaint categories.",
         "constraints": "minItems: 1 · uniqueItems: true",
         "reference": null,
@@ -7568,7 +7588,7 @@
       {
         "path": "grievanceOptions.categories[].code",
         "type": "string",
-        "requirement": "Always",
+        "requirement": "When grievanceOptions is supplied",
         "description": "Provider-defined option code. Read the advertised options; there is no centrally fixed code list.",
         "constraints": "minLength: 1",
         "reference": null,
@@ -7872,7 +7892,7 @@
       {
         "path": "grievanceOptions",
         "type": "object",
-        "requirement": "Always",
+        "requirement": "Optional",
         "description": "Provider-published complaint categories and optional sub-categories. Codes are data, not a fixed schema enumeration.",
         "constraints": "additionalProperties: false",
         "reference": null,
@@ -7884,7 +7904,7 @@
       {
         "path": "grievanceOptions.categories",
         "type": "array<object>",
-        "requirement": "Always",
+        "requirement": "When grievanceOptions is supplied",
         "description": "Available complaint categories.",
         "constraints": "minItems: 1 · uniqueItems: true",
         "reference": null,
@@ -7896,7 +7916,7 @@
       {
         "path": "grievanceOptions.categories[].code",
         "type": "string",
-        "requirement": "Always",
+        "requirement": "When grievanceOptions is supplied",
         "description": "Provider-defined option code. Read the advertised options; there is no centrally fixed code list.",
         "constraints": "minLength: 1",
         "reference": null,
@@ -8136,7 +8156,7 @@
         "name": "PM-KISAN On Demand Capability",
         "file": "examples/pmkisan-on-demand-capability.json",
         "mode": "OnDemand",
-        "json": "{\n  \"@context\": \"https://openagrinet.github.io/network-specs/schema/Grievance/v0.2/context.jsonld\",\n  \"@type\": \"openagrinet:Grievance\",\n  \"informationMode\": \"OnDemand\",\n  \"scheme\": {\n    \"code\": \"PM-KISAN\",\n    \"name\": \"Pradhan Mantri Kisan Samman Nidhi\"\n  },\n  \"challenge\": {\n    \"methods\": [\n      {\n        \"method\": \"OTP\",\n        \"channel\": \"SMS\",\n        \"length\": 4,\n        \"valueType\": \"NUMERIC\"\n      }\n    ]\n  },\n  \"grievanceOptions\": {\n    \"categories\": [\n      {\n        \"code\": \"G001\",\n        \"name\": \"Account number not correct\",\n        \"help\": \"The bank account held against your registration is wrong, so money cannot reach you.\"\n      },\n      {\n        \"code\": \"G002\",\n        \"name\": \"Online application pending for approval\",\n        \"help\": \"You applied online and the application has not yet been approved.\"\n      },\n      {\n        \"code\": \"G003\",\n        \"name\": \"Installment not received\",\n        \"help\": \"Your registration is approved but an instalment has not reached your account.\"\n      },\n      {\n        \"code\": \"G004\",\n        \"name\": \"Transaction failed\",\n        \"help\": \"A payment was attempted and the transfer did not go through.\"\n      },\n      {\n        \"code\": \"G005\",\n        \"name\": \"Problem in Aadhaar correction\",\n        \"help\": \"A correction to your Aadhaar details has not gone through.\"\n      },\n      {\n        \"code\": \"G006\",\n        \"name\": \"Gender not correct\",\n        \"help\": \"The gender recorded against your registration is wrong.\"\n      },\n      {\n        \"code\": \"G007\",\n        \"name\": \"Payment related\",\n        \"help\": \"Any other problem with a payment that the options above do not cover.\"\n      },\n      {\n        \"code\": \"G008\",\n        \"name\": \"Problem in OTP-based eKYC\",\n        \"help\": \"eKYC by OTP is failing.\"\n      },\n      {\n        \"code\": \"G009\",\n        \"name\": \"Problem in biometric-based eKYC\",\n        \"help\": \"eKYC by fingerprint or iris is failing.\"\n      },\n      {\n        \"code\": \"G010\",\n        \"name\": \"Problem in facial-based eKYC\",\n        \"help\": \"eKYC by face scan is failing.\"\n      }\n    ]\n  },\n  \"actions\": [\n    {\n      \"action\": \"init\",\n      \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/pm-kisan/grievance/v0.2/openapi.yaml#/paths/~1ChatbotOTP/post\"\n    },\n    {\n      \"action\": \"status\",\n      \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/pm-kisan/grievance/v0.2/openapi.yaml#/paths/~1GrievanceStatusCheck/post\"\n    },\n    {\n      \"action\": \"support\",\n      \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/pm-kisan/grievance/v0.2/openapi.yaml#/paths/~1LodgeGrievance/post\"\n    }\n  ]\n}"
+        "json": "{\n  \"@context\": \"https://openagrinet.github.io/network-specs/schema/Grievance/v0.2/context.jsonld\",\n  \"@type\": \"openagrinet:Grievance\",\n  \"informationMode\": \"OnDemand\",\n  \"scheme\": {\n    \"code\": \"PM-KISAN\",\n    \"name\": \"Pradhan Mantri Kisan Samman Nidhi\"\n  },\n  \"challenge\": {\n    \"methods\": [\n      {\n        \"method\": \"OTP\",\n        \"channel\": \"SMS\",\n        \"length\": 4,\n        \"valueType\": \"NUMERIC\"\n      }\n    ]\n  },\n  \"grievanceOptions\": {\n    \"categories\": [\n      {\n        \"code\": \"G011\",\n        \"name\": \"Latest instalment not received\"\n      },\n      {\n        \"code\": \"G012\",\n        \"name\": \"Transaction failed\"\n      },\n      {\n        \"code\": \"G013\",\n        \"name\": \"Previous instalments not received\"\n      },\n      {\n        \"code\": \"G014\",\n        \"name\": \"Incorrectly marked as deceased\"\n      },\n      {\n        \"code\": \"G015\",\n        \"name\": \"Previous landowner incorrectly marked as deceased\"\n      },\n      {\n        \"code\": \"G016\",\n        \"name\": \"Incorrectly marked as ineligible\"\n      },\n      {\n        \"code\": \"G017\",\n        \"name\": \"Voluntary surrender made by mistake\"\n      },\n      {\n        \"code\": \"G018\",\n        \"name\": \"Incorrectly marked under suspected cases\"\n      },\n      {\n        \"code\": \"G019\",\n        \"name\": \"Problem updating land details\"\n      },\n      {\n        \"code\": \"G020\",\n        \"name\": \"Problem seeding Aadhaar in the bank account\"\n      },\n      {\n        \"code\": \"G021\",\n        \"name\": \"Problem with biometric eKYC\"\n      },\n      {\n        \"code\": \"G022\",\n        \"name\": \"Problem with facial eKYC\"\n      },\n      {\n        \"code\": \"G023\",\n        \"name\": \"Self-registration pending approval\"\n      },\n      {\n        \"code\": \"G024\",\n        \"name\": \"Revocation of ineligibility pending approval\"\n      },\n      {\n        \"code\": \"G025\",\n        \"name\": \"Revocation of surrender pending approval\"\n      },\n      {\n        \"code\": \"G026\",\n        \"name\": \"Update of missing information pending approval\"\n      },\n      {\n        \"code\": \"G027\",\n        \"name\": \"Pending action on a suspected spouse or minor case\"\n      },\n      {\n        \"code\": \"G028\",\n        \"name\": \"Pending action on suspected incorrect land or previous-owner details\"\n      },\n      {\n        \"code\": \"G029\",\n        \"name\": \"Corruption\"\n      },\n      {\n        \"code\": \"G030\",\n        \"name\": \"Urgent\"\n      }\n    ]\n  },\n  \"actions\": [\n    {\n      \"action\": \"init\",\n      \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/pm-kisan/grievance/v0.2/openapi.yaml#/paths/~1ChatbotOTP/post\"\n    },\n    {\n      \"action\": \"status\",\n      \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/pm-kisan/grievance/v0.2/openapi.yaml#/paths/~1GrievanceStatusCheck/post\"\n    },\n    {\n      \"action\": \"support\",\n      \"operationRef\": \"https://openagrinet.github.io/network-specs/api/external/pm-kisan/grievance/v0.2/openapi.yaml#/paths/~1LodgeGrievance/post\"\n    }\n  ]\n}"
       }
     ],
     "artifacts": [
@@ -8151,6 +8171,14 @@
     "generic_catalog": true,
     "api_docs": [
       {
+        "url": "https://openagrinet.github.io/network-specs/api/external/aif/tickets/v0.2/openapi.yaml",
+        "description": "Provider HTTP: aif/tickets native requests"
+      },
+      {
+        "url": "https://openagrinet.github.io/network-specs/api/external/khc/tickets/v0.2/openapi.yaml",
+        "description": "Provider HTTP: Kisan Help Center grievances"
+      },
+      {
         "url": "https://openagrinet.github.io/network-specs/api/external/pm-kisan/grievance/v0.2/openapi.yaml",
         "description": "Provider HTTP: PM-KISAN grievance provider API"
       },
@@ -8160,6 +8188,18 @@
       }
     ],
     "summary": "Public catalog metadata for grievance services, with Provider-defined schemes, complaint options and operation links.",
+    "schemas_by_action": {
+      "init": "GrievanceCall",
+      "confirm": "GrievanceCall",
+      "select": "GrievanceCall",
+      "status": "GrievanceCall",
+      "support": "GrievanceCall",
+      "on_init": "GrievanceCall",
+      "on_confirm": "GrievanceCall",
+      "on_select": "GrievanceCall",
+      "on_status": "GrievanceCall",
+      "on_support": "GrievanceCall"
+    },
     "versions": [
       {
         "label": "v0.2",
@@ -10730,6 +10770,10 @@
     "has_directional_fields": false,
     "generic_catalog": false,
     "summary": "Attributes for agricultural knowledge that may be obtained on demand or supplied directly.",
+    "schemas_by_action": {
+      "select": "KnowledgeResourceCall",
+      "on_select": "KnowledgeResourceCall"
+    },
     "versions": [
       {
         "label": "v0.2",
@@ -12890,6 +12934,10 @@
     "has_directional_fields": false,
     "generic_catalog": false,
     "summary": "Attributes for mandi prices that may be obtained on demand or supplied directly.",
+    "schemas_by_action": {
+      "select": "MandiPriceCall",
+      "on_select": "MandiPriceCall"
+    },
     "versions": [
       {
         "label": "v0.2",
@@ -17037,8 +17085,20 @@
     "generic_catalog": true,
     "api_docs": [
       {
+        "url": "https://openagrinet.github.io/network-specs/api/external/aif/loan/v0.2/openapi.yaml",
+        "description": "Provider HTTP: aif/loan native requests"
+      },
+      {
+        "url": "https://openagrinet.github.io/network-specs/api/external/kcc/loan/v0.2/openapi.yaml",
+        "description": "Provider HTTP: KCC loan application status"
+      },
+      {
         "url": "https://openagrinet.github.io/network-specs/api/external/pm-kisan/application/v0.2/openapi.yaml",
         "description": "Provider HTTP: PM-KISAN application status provider API"
+      },
+      {
+        "url": "https://openagrinet.github.io/network-specs/api/external/pmfby/insurance/v0.2/openapi.yaml",
+        "description": "Provider HTTP: PMFBY policy and claim lookup"
       },
       {
         "url": "https://openagrinet.github.io/network-specs/api/external/smam/benefit-status/v0.2/openapi.yaml",
@@ -17046,6 +17106,16 @@
       }
     ],
     "summary": "Public catalog metadata for scheme application services, with Provider-defined schemes and operation links.",
+    "schemas_by_action": {
+      "init": "SchemeApplicationCall",
+      "confirm": "SchemeApplicationCall",
+      "select": "SchemeApplicationCall",
+      "status": "SchemeApplicationCall",
+      "on_init": "SchemeApplicationCall",
+      "on_confirm": "SchemeApplicationCall",
+      "on_select": "SchemeApplicationCall",
+      "on_status": "SchemeApplicationCall"
+    },
     "versions": [
       {
         "label": "v0.2",

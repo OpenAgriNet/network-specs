@@ -186,7 +186,7 @@ permalink: /api/providers/index.html
   <h3><a href="#cap-knowledge-search">Agricultural knowledge search</a></h3>
   <div class="capability-detail">
   <p><a href="#prov-knowledge">KNOWLEDGE example provider</a> · <code>openagrinet:KnowledgeResource</code></p>
-  <p>Search authorized knowledge sources through discover.</p>
+  <p>Search authorized knowledge sources through select.</p>
   <h4>Registry binding example</h4>
   <p>Illustrative key: <code>prov-knowledge|openagrinet:KnowledgeResource</code>. This is not a registry export.</p>
 
@@ -197,7 +197,7 @@ permalink: /api/providers/index.html
   &quot;descriptor&quot;: {
     &quot;code&quot;: &quot;knowledge-search&quot;,
     &quot;name&quot;: &quot;Agricultural knowledge search&quot;,
-    &quot;shortDesc&quot;: &quot;Search authorized knowledge sources through discover.&quot;,
+    &quot;shortDesc&quot;: &quot;Search authorized knowledge sources through select.&quot;,
     &quot;docs&quot;: [
       {
         &quot;label&quot;: &quot;Provider HTTP contract&quot;,
@@ -215,7 +215,7 @@ permalink: /api/providers/index.html
     ],
     &quot;actions&quot;: [
       {
-        &quot;action&quot;: &quot;discover&quot;,
+        &quot;action&quot;: &quot;select&quot;,
         &quot;operationRef&quot;: &quot;https://openagrinet.github.io/network-specs/api/external/knowledge/search/v0.2/openapi.yaml#/paths/~1search/post&quot;
       }
     ],
@@ -338,7 +338,8 @@ permalink: /api/providers/index.html
   }
 }</code></pre></details><details><summary>Provider search request and hits</summary><pre><code>{
   &quot;nativeRequest&quot;: {
-    &quot;query&quot;: &quot;wheat seed storage&quot;
+    &quot;query&quot;: &quot;wheat seed storage&quot;,
+    &quot;provider_id&quot;: &quot;prov-knowledge&quot;
   },
   &quot;nativeResponse&quot;: {
     &quot;effective_config&quot;: {
@@ -350,12 +351,16 @@ permalink: /api/providers/index.html
       {
         &quot;_id&quot;: &quot;guide-2&quot;,
         &quot;doc_id&quot;: &quot;seed-guide&quot;,
-        &quot;text&quot;: &quot;Label the container with the variety and harvest date.&quot;
+        &quot;text&quot;: &quot;Label the container with the variety and harvest date.&quot;,
+        &quot;name_en&quot;: &quot;Seed storage guide&quot;,
+        &quot;type&quot;: &quot;crop&quot;
       },
       {
         &quot;_id&quot;: &quot;guide-1&quot;,
         &quot;doc_id&quot;: &quot;seed-guide&quot;,
-        &quot;text&quot;: &quot;Check stored seed periodically for moisture.&quot;
+        &quot;text&quot;: &quot;Check stored seed periodically for moisture.&quot;,
+        &quot;name_en&quot;: &quot;Seed storage guide&quot;,
+        &quot;type&quot;: &quot;crop&quot;
       }
     ],
     &quot;raw_hits&quot;: null
@@ -407,6 +412,7 @@ permalink: /api/providers/index.html
                 &quot;count&quot;: 1
               },
               &quot;descriptor&quot;: {
+                &quot;code&quot;: &quot;KNOWLEDGE&quot;,
                 &quot;name&quot;: &quot;Seed storage guide&quot;
               },
               &quot;resourceAttributes&quot;: {
@@ -417,27 +423,24 @@ permalink: /api/providers/index.html
                   &quot;Crop&quot;
                 ],
                 &quot;topics&quot;: [
-                  &quot;Seed storage&quot;
+                  &quot;wheat seed storage&quot;
                 ],
                 &quot;languages&quot;: [
                   &quot;en&quot;
                 ],
-                &quot;knowledgeType&quot;: &quot;Reference&quot;,
-                &quot;version&quot;: &quot;1.0.0&quot;,
-                &quot;lifecycleStatus&quot;: &quot;Published&quot;,
-                &quot;provenance&quot;: {
-                  &quot;source&quot;: {
-                    &quot;sourceId&quot;: &quot;seed-guide&quot;
-                  },
-                  &quot;publishedAt&quot;: &quot;2026-08-01T09:00:00Z&quot;
-                },
                 &quot;content&quot;: [
                   {
                     &quot;inlineContent&quot;: &quot;Label the container with the variety and harvest date.&quot;,
-                    &quot;mediaType&quot;: &quot;text/plain&quot;,
-                    &quot;language&quot;: &quot;en&quot;
+                    &quot;language&quot;: &quot;en&quot;,
+                    &quot;mediaType&quot;: &quot;text/markdown&quot;
                   }
-                ]
+                ],
+                &quot;provenance&quot;: {
+                  &quot;source&quot;: {
+                    &quot;sourceId&quot;: &quot;seed-guide&quot;,
+                    &quot;sourceName&quot;: &quot;Seed storage guide&quot;
+                  }
+                }
               }
             },
             {
@@ -446,6 +449,7 @@ permalink: /api/providers/index.html
                 &quot;count&quot;: 1
               },
               &quot;descriptor&quot;: {
+                &quot;code&quot;: &quot;KNOWLEDGE&quot;,
                 &quot;name&quot;: &quot;Seed storage guide&quot;
               },
               &quot;resourceAttributes&quot;: {
@@ -456,27 +460,24 @@ permalink: /api/providers/index.html
                   &quot;Crop&quot;
                 ],
                 &quot;topics&quot;: [
-                  &quot;Seed storage&quot;
+                  &quot;wheat seed storage&quot;
                 ],
                 &quot;languages&quot;: [
                   &quot;en&quot;
                 ],
-                &quot;knowledgeType&quot;: &quot;Reference&quot;,
-                &quot;version&quot;: &quot;1.0.0&quot;,
-                &quot;lifecycleStatus&quot;: &quot;Published&quot;,
-                &quot;provenance&quot;: {
-                  &quot;source&quot;: {
-                    &quot;sourceId&quot;: &quot;seed-guide&quot;
-                  },
-                  &quot;publishedAt&quot;: &quot;2026-08-01T09:00:00Z&quot;
-                },
                 &quot;content&quot;: [
                   {
                     &quot;inlineContent&quot;: &quot;Check stored seed periodically for moisture.&quot;,
-                    &quot;mediaType&quot;: &quot;text/plain&quot;,
-                    &quot;language&quot;: &quot;en&quot;
+                    &quot;language&quot;: &quot;en&quot;,
+                    &quot;mediaType&quot;: &quot;text/markdown&quot;
                   }
-                ]
+                ],
+                &quot;provenance&quot;: {
+                  &quot;source&quot;: {
+                    &quot;sourceId&quot;: &quot;seed-guide&quot;,
+                    &quot;sourceName&quot;: &quot;Seed storage guide&quot;
+                  }
+                }
               }
             }
           ]
@@ -487,11 +488,11 @@ permalink: /api/providers/index.html
 }</code></pre></details>
 
   <h4>Actions and mappings</h4>
-  <h5>Provider HTTP contracts and examples</h5><p><a href="../external/knowledge/search/v0.2/openapi.yaml">Knowledge Provider search for the network adapter</a></p><ul><li><code>POST /search</code> · discover</li></ul>
+  <h5>Provider HTTP contracts and examples</h5><p><a href="../external/knowledge/search/v0.2/openapi.yaml">Knowledge Provider search for the network adapter</a></p><ul><li><code>POST /search</code> · select</li></ul>
 
   <div class="table-wrap" tabindex="0" role="region" aria-label="Actions for Agricultural knowledge search"><table>
   <thead><tr><th scope="col">Advertised action</th><th scope="col">OpenAPI operation</th><th scope="col">Contract</th></tr></thead>
-  <tbody><tr><td><code>discover</code></td><td><a href="../external/knowledge/search/v0.2/openapi.yaml#/paths/~1search/post">runSearch</a><br><code>POST /search</code><details class="operation"><summary>Request and responses</summary><p><strong>Request</strong></p><p><code>application/json</code> · <a href="../external/knowledge/search/v0.2/openapi.yaml#/components/schemas/RunSearchRequest">RunSearchRequest</a></p><details><summary>Example</summary><pre><code>{
+  <tbody><tr><td><code>select</code></td><td><a href="../external/knowledge/search/v0.2/openapi.yaml#/paths/~1search/post">runSearch</a><br><code>POST /search</code><details class="operation"><summary>Request and responses</summary><p><strong>Request</strong></p><p><code>application/json</code> · <a href="../external/knowledge/search/v0.2/openapi.yaml#/components/schemas/RunSearchRequest">RunSearchRequest</a></p><details><summary>Example</summary><pre><code>{
   &quot;query&quot;: &quot;How do I store wheat seed?&quot;
 }</code></pre></details><p><strong>Responses</strong></p><ul><li><a href="../external/knowledge/search/v0.2/openapi.yaml#/paths/~1search/post/responses/200">200</a> · Ranked passages with their source metadata. See the provider&#39;s OpenAPI for the full hit schema.<p><code>application/json</code> · <a href="../external/knowledge/search/v0.2/openapi.yaml#/components/schemas/RunSearchResponse200">RunSearchResponse200</a></p><details><summary>Example</summary><pre><code>{
   &quot;effective_config&quot;: {
@@ -703,7 +704,9 @@ permalink: /api/providers/index.html
   &quot;Beneficiary&quot;: {
     &quot;Beneficiary_Name&quot;: &quot;Example&quot;
   }
-}</code></pre></details></li><li><a href="../external/aif/loan/v0.2/openapi.yaml#/paths/~1validate_beneficiaries~1/post/responses/default">default</a> · Provider error or unconfirmed result. Do not treat as a successful callback.</li></ul></details></td><td>Documented upstream operation</td></tr><tr><td><code>status</code></td><td><a href="../external/aif/loan/v0.2/openapi.yaml#/paths/~1Status/get">AifLoan</a><br><code>GET /Status</code><details class="operation"><summary>Request and responses</summary><p><strong>Request</strong></p><ul><li><code>loanApplicationNumber</code> (query, required) · <a href="../external/aif/loan/v0.2/openapi.yaml#/components/schemas/AifLoanApplicationNumber">AifLoanApplicationNumber</a><details><summary>Parameter example</summary><pre><code>201</code></pre></details></li></ul><p><strong>Responses</strong></p><ul><li><a href="../external/aif/loan/v0.2/openapi.yaml#/paths/~1Status/get/responses/200">200</a> · Native success payload; examples are synthetic.<p><code>application/json</code> · <a href="../external/aif/loan/v0.2/openapi.yaml#/components/schemas/AifLoanResponse">AifLoanResponse</a></p><details><summary>Example: AifLoan</summary><pre><code>&quot;Disbursed&quot;</code></pre></details></li><li><a href="../external/aif/loan/v0.2/openapi.yaml#/paths/~1Status/get/responses/default">default</a> · Provider error or unconfirmed result. Do not treat as a successful callback.</li></ul></details></td><td>Documented upstream operation</td></tr></tbody>
+}</code></pre></details></li><li><a href="../external/aif/loan/v0.2/openapi.yaml#/paths/~1validate_beneficiaries~1/post/responses/default">default</a> · Provider error or unconfirmed result. Do not treat as a successful callback.</li></ul></details></td><td>Documented upstream operation</td></tr><tr><td><code>status</code></td><td><a href="../external/aif/loan/v0.2/openapi.yaml#/paths/~1Status/get">AifLoan</a><br><code>GET /Status</code><details class="operation"><summary>Request and responses</summary><p><strong>Request</strong></p><p><code>application/json</code> · <a href="../external/aif/loan/v0.2/openapi.yaml#/components/schemas/AifLoanStatusRequest">AifLoanStatusRequest</a></p><details><summary>Example</summary><pre><code>{
+  &quot;loanApplicationNumber&quot;: 201
+}</code></pre></details><p><strong>Responses</strong></p><ul><li><a href="../external/aif/loan/v0.2/openapi.yaml#/paths/~1Status/get/responses/200">200</a> · Native success payload; examples are synthetic.<p><code>application/json</code> · <a href="../external/aif/loan/v0.2/openapi.yaml#/components/schemas/AifLoanResponse">AifLoanResponse</a></p><details><summary>Example: AifLoan</summary><pre><code>&quot;Disbursed&quot;</code></pre></details></li><li><a href="../external/aif/loan/v0.2/openapi.yaml#/paths/~1Status/get/responses/default">default</a> · Provider error or unconfirmed result. Do not treat as a successful callback.</li></ul></details></td><td>Documented upstream operation</td></tr></tbody>
 </table></div>
 
   <ul><li><a href="../external/aif/loan/v0.2/openapi.yaml">Provider HTTP contract</a></li></ul>
@@ -780,7 +783,9 @@ permalink: /api/providers/index.html
 
   <div class="table-wrap" tabindex="0" role="region" aria-label="Actions for AIF support tickets"><table>
   <thead><tr><th scope="col">Advertised action</th><th scope="col">OpenAPI operation</th><th scope="col">Contract</th></tr></thead>
-  <tbody><tr><td><code>status</code></td><td><a href="../external/aif/tickets/v0.2/openapi.yaml#/paths/~1support-tickets/get">AifTickets</a><br><code>GET /support-tickets</code><details class="operation"><summary>Request and responses</summary><p><strong>Request</strong></p><ul><li><code>beneficiaryId</code> (query, required) · <a href="../external/aif/tickets/v0.2/openapi.yaml#/components/schemas/AifBeneficiaryId">AifBeneficiaryId</a><details><summary>Parameter example</summary><pre><code>101</code></pre></details></li></ul><p><strong>Responses</strong></p><ul><li><a href="../external/aif/tickets/v0.2/openapi.yaml#/paths/~1support-tickets/get/responses/200">200</a> · Native success payload; examples are synthetic.<p><code>application/json</code> · <a href="../external/aif/tickets/v0.2/openapi.yaml#/components/schemas/AifTicketsResponse">AifTicketsResponse</a></p><details><summary>Example: AifTickets</summary><pre><code>[
+  <tbody><tr><td><code>status</code></td><td><a href="../external/aif/tickets/v0.2/openapi.yaml#/paths/~1support-tickets/get">AifTickets</a><br><code>GET /support-tickets</code><details class="operation"><summary>Request and responses</summary><p><strong>Request</strong></p><p><code>application/json</code> · <a href="../external/aif/tickets/v0.2/openapi.yaml#/components/schemas/AifTicketsRequest">AifTicketsRequest</a></p><details><summary>Example</summary><pre><code>{
+  &quot;beneficiaryId&quot;: 101
+}</code></pre></details><p><strong>Responses</strong></p><ul><li><a href="../external/aif/tickets/v0.2/openapi.yaml#/paths/~1support-tickets/get/responses/200">200</a> · Native success payload; examples are synthetic.<p><code>application/json</code> · <a href="../external/aif/tickets/v0.2/openapi.yaml#/components/schemas/AifTicketsResponse">AifTicketsResponse</a></p><details><summary>Example: AifTickets</summary><pre><code>[
   {
     &quot;BeneficiaryId&quot;: 101,
     &quot;LoanApplicationNumber&quot;: 201,
@@ -1243,6 +1248,20 @@ permalink: /api/providers/index.html
     &quot;subjectCategories&quot;: [
       &quot;Crop&quot;
     ],
+    &quot;agricultureSubjects&quot;: [
+      {
+        &quot;descriptor&quot;: {
+          &quot;code&quot;: &quot;example-crop-wheat&quot;,
+          &quot;name&quot;: &quot;Wheat&quot;
+        }
+      },
+      {
+        &quot;descriptor&quot;: {
+          &quot;code&quot;: &quot;example-crop-barley&quot;,
+          &quot;name&quot;: &quot;Barley&quot;
+        }
+      }
+    ],
     &quot;topics&quot;: [
       &quot;Fertilizer recommendation&quot;
     ],
@@ -1297,7 +1316,7 @@ permalink: /api/providers/index.html
       &quot;OC&quot;: 1
     },
     &quot;crops&quot;: [
-      &quot;example&quot;
+      &quot;example-crop-wheat&quot;
     ],
     &quot;naturalFarming&quot;: false
   }
@@ -1849,7 +1868,7 @@ permalink: /api/providers/index.html
 </table></div>
 
   <ul><li><a href="../external/agmarknet/nearby-prices/v0.2/openapi.yaml">Provider HTTP contract</a></li></ul>
-  <ul><li><a href="../external/agmarknet/nearby-prices/v0.2/mappings/select.yaml">select · incomplete · select mapping</a></li></ul>
+  <ul><li><a href="../external/agmarknet/nearby-prices/v0.2/mappings/select.yaml">select · existing · select mapping</a></li></ul>
   <p><a href="#capabilities">Back to capability index</a></p>
   </div>
 </article>
@@ -2002,54 +2021,84 @@ permalink: /api/providers/index.html
     &quot;grievanceOptions&quot;: {
       &quot;categories&quot;: [
         {
-          &quot;code&quot;: &quot;G001&quot;,
-          &quot;name&quot;: &quot;Account number not correct&quot;,
-          &quot;help&quot;: &quot;The bank account held against your registration is wrong, so money cannot reach you.&quot;
+          &quot;code&quot;: &quot;G011&quot;,
+          &quot;name&quot;: &quot;Latest instalment not received&quot;
         },
         {
-          &quot;code&quot;: &quot;G002&quot;,
-          &quot;name&quot;: &quot;Online application pending for approval&quot;,
-          &quot;help&quot;: &quot;You applied online and the application has not yet been approved.&quot;
+          &quot;code&quot;: &quot;G012&quot;,
+          &quot;name&quot;: &quot;Transaction failed&quot;
         },
         {
-          &quot;code&quot;: &quot;G003&quot;,
-          &quot;name&quot;: &quot;Installment not received&quot;,
-          &quot;help&quot;: &quot;Your registration is approved but an instalment has not reached your account.&quot;
+          &quot;code&quot;: &quot;G013&quot;,
+          &quot;name&quot;: &quot;Previous instalments not received&quot;
         },
         {
-          &quot;code&quot;: &quot;G004&quot;,
-          &quot;name&quot;: &quot;Transaction failed&quot;,
-          &quot;help&quot;: &quot;A payment was attempted and the transfer did not go through.&quot;
+          &quot;code&quot;: &quot;G014&quot;,
+          &quot;name&quot;: &quot;Incorrectly marked as deceased&quot;
         },
         {
-          &quot;code&quot;: &quot;G005&quot;,
-          &quot;name&quot;: &quot;Problem in Aadhaar correction&quot;,
-          &quot;help&quot;: &quot;A correction to your Aadhaar details has not gone through.&quot;
+          &quot;code&quot;: &quot;G015&quot;,
+          &quot;name&quot;: &quot;Previous landowner incorrectly marked as deceased&quot;
         },
         {
-          &quot;code&quot;: &quot;G006&quot;,
-          &quot;name&quot;: &quot;Gender not correct&quot;,
-          &quot;help&quot;: &quot;The gender recorded against your registration is wrong.&quot;
+          &quot;code&quot;: &quot;G016&quot;,
+          &quot;name&quot;: &quot;Incorrectly marked as ineligible&quot;
         },
         {
-          &quot;code&quot;: &quot;G007&quot;,
-          &quot;name&quot;: &quot;Payment related&quot;,
-          &quot;help&quot;: &quot;Any other problem with a payment that the options above do not cover.&quot;
+          &quot;code&quot;: &quot;G017&quot;,
+          &quot;name&quot;: &quot;Voluntary surrender made by mistake&quot;
         },
         {
-          &quot;code&quot;: &quot;G008&quot;,
-          &quot;name&quot;: &quot;Problem in OTP-based eKYC&quot;,
-          &quot;help&quot;: &quot;eKYC by OTP is failing.&quot;
+          &quot;code&quot;: &quot;G018&quot;,
+          &quot;name&quot;: &quot;Incorrectly marked under suspected cases&quot;
         },
         {
-          &quot;code&quot;: &quot;G009&quot;,
-          &quot;name&quot;: &quot;Problem in biometric-based eKYC&quot;,
-          &quot;help&quot;: &quot;eKYC by fingerprint or iris is failing.&quot;
+          &quot;code&quot;: &quot;G019&quot;,
+          &quot;name&quot;: &quot;Problem updating land details&quot;
         },
         {
-          &quot;code&quot;: &quot;G010&quot;,
-          &quot;name&quot;: &quot;Problem in facial-based eKYC&quot;,
-          &quot;help&quot;: &quot;eKYC by face scan is failing.&quot;
+          &quot;code&quot;: &quot;G020&quot;,
+          &quot;name&quot;: &quot;Problem seeding Aadhaar in the bank account&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G021&quot;,
+          &quot;name&quot;: &quot;Problem with biometric eKYC&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G022&quot;,
+          &quot;name&quot;: &quot;Problem with facial eKYC&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G023&quot;,
+          &quot;name&quot;: &quot;Self-registration pending approval&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G024&quot;,
+          &quot;name&quot;: &quot;Revocation of ineligibility pending approval&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G025&quot;,
+          &quot;name&quot;: &quot;Revocation of surrender pending approval&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G026&quot;,
+          &quot;name&quot;: &quot;Update of missing information pending approval&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G027&quot;,
+          &quot;name&quot;: &quot;Pending action on a suspected spouse or minor case&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G028&quot;,
+          &quot;name&quot;: &quot;Pending action on suspected incorrect land or previous-owner details&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G029&quot;,
+          &quot;name&quot;: &quot;Corruption&quot;
+        },
+        {
+          &quot;code&quot;: &quot;G030&quot;,
+          &quot;name&quot;: &quot;Urgent&quot;
         }
       ]
     },
