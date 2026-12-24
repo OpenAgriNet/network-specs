@@ -1,10 +1,11 @@
 {
   "nativeRequest": {
-    "query": "How do I store wheat seed?"
+    "query": "wheat seed storage",
+    "provider_id": "prov-knowledge"
   },
   "nativeResponse": {
     "effective_config": {
-      "query": "How do I store wheat seed?"
+      "query": "wheat seed storage"
     },
     "candidate_count": 2,
     "final_count": 2,
@@ -12,12 +13,16 @@
       {
         "_id": "guide-2",
         "doc_id": "seed-guide",
-        "text": "Label the container with the variety and harvest date."
+        "text": "Label the container with the variety and harvest date.",
+        "name_en": "Seed storage guide",
+        "type": "crop"
       },
       {
         "_id": "guide-1",
         "doc_id": "seed-guide",
-        "text": "Check stored seed periodically for moisture."
+        "text": "Check stored seed periodically for moisture.",
+        "name_en": "Seed storage guide",
+        "type": "crop"
       }
     ],
     "raw_hits": null

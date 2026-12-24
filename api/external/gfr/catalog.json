@@ -80,6 +80,20 @@
               "subjectCategories": [
                 "Crop"
               ],
+              "agricultureSubjects": [
+                {
+                  "descriptor": {
+                    "code": "example-crop-wheat",
+                    "name": "Wheat"
+                  }
+                },
+                {
+                  "descriptor": {
+                    "code": "example-crop-barley",
+                    "name": "Barley"
+                  }
+                }
+              ],
               "topics": [
                 "Fertilizer recommendation"
               ],

@@ -15,6 +15,11 @@ components:
       x-jsonld:
         "@context": "https://openagrinet.github.io/network-specs/schema/MandiPrice/v0.2/context.jsonld"
         "@type": openagrinet:MandiPrice
+      # A select names no market, which the catalog schema below requires, so
+      # select and its callback are checked against MandiPriceSelectPayload instead.
+      x-oan-schema-by-action:
+        select: MandiPriceSelectPayload
+        on_select: MandiPriceSelectPayload
       allOf:
         - $ref: "../../AgricultureResource/v0.2/attributes.yaml#/components/schemas/AgricultureResourceFields"
         - type: object
@@ -200,3 +205,34 @@ components:
             required: [informationMode]
           then:
             required: [source, arrivalDate, prices, generatedAt]
+
+    MandiPriceSelectPayload:
+      description: >
+        A select request or its on_select answer. The Provider API contract that
+        the catalog's actions[].operationRef names says what the call must carry,
+        so this checks only that the payload claims this pack and this type.
+      type: object
+      required: ["@context", "@type"]
+      properties:
+        "@context":
+          description: This pack's JSON-LD context.
+          type: string
+          minLength: 1
+        "@type":
+          description: This pack's OAN type, alone or alongside the Provider's own types.
+          oneOf:
+            - type: string
+              const: openagrinet:MandiPrice
+            - type: array
+              minItems: 2
+              uniqueItems: true
+              contains:
+                const: openagrinet:MandiPrice
+              items:
+                oneOf:
+                  - const: openagrinet:MandiPrice
+                  - type: string
+                    minLength: 1
+                    not:
+                      pattern: "^openagrinet:"
+      additionalProperties: true

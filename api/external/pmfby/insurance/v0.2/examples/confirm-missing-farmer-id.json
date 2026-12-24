@@ -1,0 +1,78 @@
+{
+  "confirm": {
+    "context": {
+      "domain": "agriculture",
+      "action": "confirm",
+      "version": "2.0.0",
+      "transactionId": "bade0000-0000-4000-8000-000000000031",
+      "messageId": "fade0000-0000-4000-8000-000000000032",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "schemaContext": [
+        "https://openagrinet.github.io/network-specs/schema/SchemeApplication/v0.2/context.jsonld#openagrinet:SchemeApplication"
+      ],
+      "bapId": "consumer.example.invalid",
+      "bapUri": "https://consumer.example.invalid/beckn",
+      "bppId": "pmfby.example.invalid",
+      "bppUri": "https://pmfby.example.invalid/beckn",
+      "ttl": "PT30S"
+    },
+    "message": {
+      "contract": {
+        "id": "contract-pmfby-example",
+        "commitments": [
+          {
+            "id": "commitment-pmfby-confirm",
+            "status": {
+              "descriptor": {
+                "code": "ACTIVE"
+              }
+            },
+            "resources": [
+              {
+                "id": "res-pmfby-insurance",
+                "quantity": {
+                  "count": 1
+                }
+              }
+            ],
+            "offer": {
+              "id": "offer-pmfby-insurance",
+              "resourceIds": [
+                "res-pmfby-insurance"
+              ]
+            },
+            "commitmentAttributes": {
+              "@context": "https://openagrinet.github.io/network-specs/schema/SchemeApplication/v0.2/context.jsonld",
+              "@type": "openagrinet:SchemeApplication",
+              "mobile": "9000000000",
+              "otp": "123456"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "verifyMobile": {
+    "request": {
+      "mobile": "9000000000",
+      "otp": 123456
+    },
+    "response": {
+      "status": true,
+      "data": {
+        "verified": true
+      }
+    }
+  },
+  "farmerMobileExists": {
+    "request": "GET /api/v1/services/services/farmerMobileExists?mobile=9000000000&authToken=<PMFBY_AUTH_TOKEN>",
+    "response": null
+  },
+  "answer": {
+    "_error": {
+      "code": "NET_DOWNSTREAM_UNAVAILABLE",
+      "message": "PMFBY verified the mobile number but returned no farmer id, so the policy and claim reads cannot be made.",
+      "status": 502
+    }
+  }
+}

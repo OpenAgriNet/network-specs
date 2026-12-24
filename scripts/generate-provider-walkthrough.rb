@@ -203,8 +203,9 @@ capability_sections = by_name.map do |file, catalog, resource|
   search_dir = ROOT.join('api/external/knowledge/search/v0.2/examples') if code == 'knowledge-search'
   discovery = sample('Structured discovery request', search_dir ? read_json(search_dir.join('discover.json')) : DiscoveryExample.for(attrs, ROOT))
   if search_dir
+    discovery += sample('select: search request', read_json(search_dir.join('select.json')))
     discovery += sample('Provider search request and hits', read_json(search_dir.join('search-exchange.json')).reject { |key,_| key == 'binding' })
-    discovery += sample('on_discover: ranked Direct resources', read_json(search_dir.join('on_discover.json')))
+    discovery += sample('on_select: ranked Direct resources', read_json(search_dir.join('on_select.json')))
   end
   notes = if catalog.fetch('resources').count { |item| item.fetch('resourceAttributes').fetch('@type') == type } > 1
             '<p>Other resources in this catalog use the same type. The binding key alone does not identify the selected resource.</p>'

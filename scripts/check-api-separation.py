@@ -120,7 +120,8 @@ for mapping in inventory['mappings']:
                        for r in c['resources'] if r['descriptor']['code'] in mapping['descriptor_codes']
                        for a in r['resourceAttributes'].get('actions', []))
 nearby = yaml.safe_load((external/'agmarknet/nearby-prices/v0.2/mappings/select.yaml').read_text())
-assert nearby['status'] == 'incomplete' and nearby['deployable'] is False and nearby['missing']
+assert {'required', 'request', 'response'} <= set(nearby), 'nearby-prices select is promoted: it needs all three halves'
+assert not {'status', 'deployable', 'missing'} & set(nearby), 'nearby-prices select is still marked as a draft'
 for spec_file in (ROOT/'api').rglob('openapi.yaml'):
     spec = yaml.safe_load(spec_file.read_text())
     def check_ref(schema):
@@ -144,7 +145,8 @@ for spec_file in (ROOT/'api').rglob('openapi.yaml'):
 operation_ids = set()
 
 # Check all native contracts, not only the first three providers. Query/path
-# parameters are the request contract of a GET; never add a fictitious body.
+# parameters are the request contract of a GET, except for the AIF reads below.
+get_body_operations = {'AifLoan', 'AifTickets'}
 def resolve(doc, reference):
     target = doc
     assert reference.startswith('#/')
@@ -189,11 +191,18 @@ for file in sorted(external.glob('*/*/v0.2/openapi.yaml')):
                         Draft202012Validator(op[key]).validate(value)
                         checks += 1
             if method == 'post':
-                for mime, media in op['requestBody']['content'].items():
-                    checks += validate_examples(media, registry, file.as_uri(), 'request',
-                                                ptr+'/requestBody/content/'+mime.replace('/','~1')+'/schema')
-            else:
-                assert 'requestBody' not in op
+                assert 'content' in op.get('requestBody', {}), ptr
+            if method == 'get':
+                assert ('requestBody' in op) == (op['operationId'] in get_body_operations), ptr
+                if 'requestBody' in op:
+                    body = resolve(doc, op['requestBody']['content']['application/json']['schema']['$ref'])['properties']
+                    names = {(resolve(doc, q['$ref']) if '$ref' in q else q)['name']
+                             for q in item.get('parameters', []) + op.get('parameters', [])}
+                    assert not names & set(body) and all('x-oan-from' in field for field in body.values()), ptr
+            for mime, media in op.get('requestBody', {}).get('content', {}).items():
+                checks += validate_examples(media, registry, file.as_uri(), 'request',
+                                            ptr+'/requestBody/content/'+mime.replace('/','~1')+'/schema')
+            if method == 'get':
                 for param in item.get('parameters', []) + op.get('parameters', []):
                     param = resolve(doc, param['$ref']) if '$ref' in param else param
                     assert param['in'] in ('path', 'query', 'header') and 'schema' in param
@@ -304,19 +313,67 @@ def validate_uri(uri, instance):
     Draft202012Validator({'$ref':uri}, registry=catalog_registry, format_checker=FormatChecker()).validate(instance)
 
 search_examples = external/'knowledge/search/v0.2/examples'
-search_request, exchange, callback = [json.loads((search_examples/f'{name}.json').read_text())
-                                       for name in ('discover', 'search-exchange', 'on_discover')]
-assert exchange['nativeRequest'] == {'query': search_request['message']['intent']['textSearch']}
-assert callback['context']['action'] == 'on_discover'
+discover_request, search_request, exchange, callback = [json.loads((search_examples/f'{name}.json').read_text())
+                                                        for name in ('discover', 'select', 'search-exchange', 'on_select')]
+assert 'textSearch' not in discover_request['message']['intent']
+assert search_request['context']['action'] == 'select'
+requested = search_request['message']['contract']['commitments'][0]['resources'][0]['resourceAttributes']
+validate_uri(origin+'schema/KnowledgeResource/v0.2/attributes.yaml#/components/schemas/KnowledgeResource', requested)
+provider = search_request['message']['contract']['commitments'][0]['offer']['provider']['id']
+assert exchange['nativeRequest'] == {'query': ' '.join(requested['topics']), 'provider_id': provider}
+assert callback['context']['action'] == 'on_select'
 for key in ('transactionId', 'messageId'):
     assert callback['context'][key] == search_request['context'][key]
-rows = callback['message']['catalogs'][0]['resources']
+answer = callback['message']['contract']['commitments'][0]
+rows = answer['resources']
 assert len(rows) == len(exchange['nativeResponse']['hits']) > 0
+assert answer['offer']['resourceIds'] == [row['id'] for row in rows]
 for row, hit in zip(rows, exchange['nativeResponse']['hits']):
     attrs = row['resourceAttributes']
-    validate_uri(origin+'schema/KnowledgeResource/v0.2/attributes.yaml#/components/schemas/KnowledgeResource', attrs)
+    assert row['id'] == hit['_id']
     assert attrs['informationMode'] == 'Direct' and 'actions' not in attrs
     assert attrs['content'][0]['inlineContent'] == hit['text']
+
+nearby_select = json.loads((external/'agmarknet/nearby-prices/v0.2/examples/select.json').read_text())
+nearby_attrs = nearby_select['message']['contract']['commitments'][0]['resources'][0]['resourceAttributes']
+mandi_pack = origin+'schema/MandiPrice/v0.2/attributes.yaml#/components/schemas/'
+mandi_call = yaml.safe_load((ROOT/'schema/MandiPrice/v0.2/attributes.yaml').read_text())[
+    'components']['schemas']['MandiPrice']['x-oan-schema-by-action']['select']
+assert 'market' not in nearby_attrs
+assert not Draft202012Validator({'$ref': mandi_pack+'MandiPrice'}, registry=catalog_registry).is_valid(nearby_attrs)
+validate_uri(mandi_pack+mandi_call, nearby_attrs)
+assert not Draft202012Validator({'$ref': mandi_pack+mandi_call}, registry=catalog_registry).is_valid(
+    {k: v for k, v in nearby_attrs.items() if k != '@type'})
+
+knowledge_pack = origin+'schema/KnowledgeResource/v0.2/attributes.yaml#/components/schemas/'
+knowledge_calls = yaml.safe_load((ROOT/'schema/KnowledgeResource/v0.2/attributes.yaml').read_text())[
+    'components']['schemas']['KnowledgeResource']['x-oan-schema-by-action']
+topics_only = {key: requested[key] for key in ('@context', '@type', 'topics')}
+assert not Draft202012Validator({'$ref': knowledge_pack+'KnowledgeResource'}, registry=catalog_registry).is_valid(topics_only)
+validate_uri(knowledge_pack+knowledge_calls['select'], topics_only)
+for row in rows:
+    validate_uri(knowledge_pack+knowledge_calls['on_select'], row['resourceAttributes'])
+
+pmfby_examples = external/'pmfby/insurance/v0.2/examples'
+scheme_pack = origin+'schema/SchemeApplication/v0.2/attributes.yaml#/components/schemas/'
+scheme_calls = yaml.safe_load((ROOT/'schema/SchemeApplication/v0.2/attributes.yaml').read_text())[
+    'components']['schemas']['SchemeApplication']['x-oan-schema-by-action']
+for name in ('confirm-with-farmer-id', 'confirm-missing-farmer-id'):
+    example = json.loads((pmfby_examples/f'{name}.json').read_text())
+    asked = example['confirm']['message']['contract']['commitments'][0]['commitmentAttributes']
+    validate_uri(scheme_pack+scheme_calls['confirm'], asked)
+    assert example['verifyMobile']['request'] == {'mobile': asked['mobile'], 'otp': int(asked['otp'])}
+    assert example['verifyMobile']['response'] == {'status': True, 'data': {'verified': True}}
+    assert example['farmerMobileExists']['request'].startswith('GET /api/v1/services/services/farmerMobileExists?mobile=')
+    answer = example['answer']
+    lookup = example['farmerMobileExists']['response']
+    if name == 'confirm-with-farmer-id':
+        assert answer['context']['action'] == 'on_confirm'
+        given = answer['message']['contract']['commitments'][0]['commitmentAttributes']
+        validate_uri(scheme_pack+scheme_calls['on_confirm'], given)
+        assert given['farmerId'] == lookup['data']['result']['farmerID']
+    else:
+        assert lookup is None and set(answer) == {'_error'} and answer['_error']['status'] == 502
 
 example_dir = ROOT/'schema'
 assert not list(example_dir.glob('*/v*/examples/*/*/index.html'))
@@ -357,10 +414,7 @@ for file in catalog_files:
             expr = query['message']['intent']['filters']['expression']
             assert query['context']['schemaContext'] == [attrs['@context']+'#'+attrs['@type']]
             assert '@.resourceAttributes."@type" == '+json.dumps(attrs['@type']) in expr
-            if code == 'knowledge-search':
-                assert query['message']['intent']['textSearch'].strip()
-            else:
-                assert 'textSearch' not in query['message']['intent']
+            assert 'textSearch' not in query['message']['intent']
             assert 'descriptor.code' not in expr
             if attrs.get('subjectCategories'):
                 assert '@.resourceAttributes.subjectCategories[*] == '+json.dumps(attrs['subjectCategories'][0]) in expr

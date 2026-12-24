@@ -57,7 +57,7 @@ paths:
                       k: 1
                       OC: 1
                     crops:
-                    - example
+                    - example-crop-wheat
                     naturalFarming: false
 components:
   schemas:
@@ -102,6 +102,12 @@ components:
             crops:
               type: array
               x-oan-from: crop.ids
+              description: >
+                Provider crop IDs, not crop names. The provider's per-state
+                crop registry issues them; this repository does not describe
+                that call yet. The catalog's agricultureSubjects shows the
+                shape, the ID in descriptor.code and the name in
+                descriptor.name, and its IDs are placeholders.
               items:
                 type: string
             naturalFarming:

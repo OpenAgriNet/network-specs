@@ -31,7 +31,7 @@
             "descriptor": {
               "code": "knowledge-search",
               "name": "Agricultural knowledge search",
-              "shortDesc": "Search authorized knowledge sources through discover.",
+              "shortDesc": "Search authorized knowledge sources through select.",
               "docs": [
                 {
                   "label": "Provider HTTP contract",
